@@ -3,13 +3,15 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
-import { aboutPath, contactPath, sponsorsPath, teams } from '@/data/teams';
 import AboutPage from '@/pages/about';
+import ArcPage from '@/pages/arc';
 import ContactPage from '@/pages/contact';
+import FllPage from '@/pages/fll';
 import Home from '@/pages/home';
+import MoonPage from '@/pages/moon';
 import NotFound from '@/pages/not-found';
+import { ShellPage, VexPage } from '@/pages/program-note';
 import SponsorsPage from '@/pages/sponsors';
-import TeamPage from '@/pages/team-page';
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 
 const queryClient = new QueryClient();
@@ -36,14 +38,14 @@ function Router() {
       <ScrollToTop />
       <Switch>
         <Route path="/" component={Home} />
-        {teams.map((team) => (
-          <Route key={team.href} path={team.href}>
-            <TeamPage team={team} />
-          </Route>
-        ))}
-        <Route path={aboutPath} component={AboutPage} />
-        <Route path={sponsorsPath} component={SponsorsPage} />
-        <Route path={contactPath} component={ContactPage} />
+        <Route path="/first-lego-league" component={FllPage} />
+        <Route path="/moon-base" component={MoonPage} />
+        <Route path="/arc" component={ArcPage} />
+        <Route path="/shell-eco-marathon" component={ShellPage} />
+        <Route path="/vex" component={VexPage} />
+        <Route path="/sponsors" component={SponsorsPage} />
+        <Route path="/about" component={AboutPage} />
+        <Route path="/contact" component={ContactPage} />
         <Route component={NotFound} />
       </Switch>
     </RoutedErrorBoundary>

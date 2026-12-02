@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,500;8..60,650&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @plugin "@tailwindcss/typography";
@@ -71,20 +71,8 @@
   --sidebar-primary-foreground: 227 34% 17%;
   --sidebar-accent: 174 77% 32%;
   --sidebar-accent-foreground: 45 43% 96%;
-  --app-font-sans: 'Source Sans 3', sans-serif;
-  --app-font-mono: 'Source Sans 3', sans-serif;
-  --primary: 16 72% 38%;
-  --primary-foreground: 40 33% 97%;
-  --secondary: 36 16% 90%;
-  --secondary-foreground: 220 18% 14%;
-  --accent: 16 72% 38%;
-  --accent-foreground: 40 33% 97%;
-  --background: 40 33% 96%;
-  --foreground: 220 18% 14%;
-  --card: 40 40% 99%;
-  --muted: 36 16% 91%;
-  --muted-foreground: 220 8% 36%;
-  --border: 32 12% 78%;
+  --app-font-sans: 'Outfit', sans-serif;
+  --app-font-mono: 'DM Mono', monospace;
   --radius: 1.25rem;
   --shadow-2xs: 0 2px 0 hsl(227 34% 17% / 0.05);
   --shadow-xs: 0 3px 0 hsl(227 34% 17% / 0.06);
@@ -138,8 +126,8 @@
 }
 
 @layer utilities {
-  .font-display { font-family: 'Source Serif 4', Georgia, serif; }
-  .font-mono-custom { font-family: 'Source Sans 3', sans-serif; }
+  .font-display { font-family: 'Space Grotesk', sans-serif; }
+  .font-mono-custom { font-family: 'DM Mono', monospace; }
   .text-balance { text-wrap: balance; }
   .paper-grid {
     background-image: linear-gradient(hsl(227 34% 17% / .055) 1px, transparent 1px), linear-gradient(90deg, hsl(227 34% 17% / .055) 1px, transparent 1px);
@@ -147,15 +135,12 @@
   }
 }
 
-.site-shell { background: hsl(var(--background)); }
-.eyebrow { letter-spacing: .08em; text-transform: uppercase; font-size: .75rem; font-weight: 600; color: hsl(var(--primary)); }
-.section-wrap { width: min(1040px, calc(100% - 40px)); margin-inline: auto; }
+.site-shell { overflow: hidden; }
+.eyebrow { letter-spacing: .17em; text-transform: uppercase; font-family: 'DM Mono', monospace; font-size: .68rem; font-weight: 500; }
+.section-wrap { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
 .nav-link { position: relative; transition: color .2s ease; }
-.nav-link::after { content: ''; position: absolute; left: 0; bottom: -4px; width: 100%; height: 1px; transform: scaleX(0); transform-origin: left; background: hsl(var(--primary)); transition: transform .2s ease; }
-.nav-link:hover::after, .nav-link:focus-visible::after { transform: scaleX(1); }
-.nav-link[aria-current="page"]::after { transform: scaleX(1); }
-.photo-frame { background: hsl(36 18% 90%); border: 1px dashed hsl(var(--foreground) / .35); }
-.letter-link { color: hsl(var(--primary)); text-underline-offset: 3px; }
+.nav-link::after { content: ''; position: absolute; left: 0; bottom: -6px; width: 100%; height: 2px; transform: scaleX(0); transform-origin: left; background: hsl(var(--secondary)); transition: transform .25s ease; }
+.nav-link:hover::after, .nav-link:focus-visible::after, .nav-link[aria-current="page"]::after { transform: scaleX(1); }
 .hero-orbit { animation: orbit-drift 16s ease-in-out infinite; }
 .float-slow { animation: float-slow 5s ease-in-out infinite; }
 .float-slower { animation: float-slow 7s ease-in-out -2s infinite; }

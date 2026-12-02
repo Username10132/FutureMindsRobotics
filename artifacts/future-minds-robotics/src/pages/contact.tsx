@@ -1,19 +1,21 @@
-import { SiteShell } from '@/components/site-shell';
+import { SiteFrame } from '@/components/site-frame';
 import { contactEmail, placeLine } from '@/data/org';
 import { useDocumentTitle } from '@/hooks/use-document-title';
 
 export default function ContactPage() {
   useDocumentTitle('Contact · FutureMinds Robotics');
   return (
-    <SiteShell>
-      <article className="section-wrap max-w-2xl py-10 md:py-14">
-        <h1 className="font-display text-5xl">Contact</h1>
-        <p className="mt-4 text-lg">For sponsors, parents, and competition organizers.</p>
-        <p className="mt-6 text-lg">
-          Email: <a className="letter-link font-semibold underline" href={`mailto:${contactEmail}`} data-testid="text-contact-email">{contactEmail}</a>
-        </p>
-        <p className="mt-2 text-[hsl(var(--muted-foreground))]">{placeLine}</p>
-      </article>
-    </SiteShell>
+    <SiteFrame>
+      <main>
+        <section className="noisy bg-[hsl(var(--secondary))] pb-20 pt-32 sm:pt-40">
+          <div className="section-wrap max-w-3xl">
+            <p className="font-mono-custom text-[10px] tracking-[.14em]">FOR SPONSORS, PARENTS, AND COMPETITION ORGANIZERS</p>
+            <h1 className="font-display mt-4 text-5xl font-bold tracking-[-.06em] sm:text-7xl">Contact</h1>
+            <p className="mt-6 text-lg">{placeLine}</p>
+            <a href={`mailto:${contactEmail}`} className="mt-6 inline-flex rounded-full bg-[hsl(var(--foreground))] px-5 py-3 font-semibold text-[hsl(var(--card))] shadow-[4px_4px_0_hsl(var(--primary))]" data-testid="text-contact-email">{contactEmail}</a>
+          </div>
+        </section>
+      </main>
+    </SiteFrame>
   );
 }
