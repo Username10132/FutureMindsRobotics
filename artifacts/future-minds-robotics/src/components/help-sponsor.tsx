@@ -7,7 +7,7 @@ export function SponsorshipDocument() {
         href={sponsorshipDocumentUrl}
         target="_blank"
         rel="noreferrer"
-        className="font-semibold underline decoration-[hsl(var(--foreground))] underline-offset-4"
+        className="font-semibold underline underline-offset-4"
         data-testid="link-sponsorship-document"
       >
         official sponsorship document

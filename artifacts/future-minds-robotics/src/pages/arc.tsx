@@ -4,42 +4,43 @@ import { SiteFrame } from '@/components/site-frame';
 import { placeLine } from '@/data/org';
 import { useDocumentTitle } from '@/hooks/use-document-title';
 
+const facts = [
+  ['Season', '2027'],
+  ['Team', '5 students'],
+  ['Place', placeLine],
+  ['Lead', 'Hassan Zaanoun'],
+];
+
 export default function ArcPage() {
   useDocumentTitle('American Rocketry Challenge · FutureMinds Robotics');
   return (
     <SiteFrame>
       <main>
-        <section className="noisy relative overflow-hidden bg-[hsl(var(--secondary))] pb-20 pt-32 sm:pt-40">
-          <div className="section-wrap grid items-center gap-12 lg:grid-cols-[.9fr_1.1fr]">
+        <section className="pb-16 pt-28 sm:pb-24 sm:pt-36">
+          <div className="section-wrap grid items-center gap-10 lg:grid-cols-[.85fr_1.15fr] lg:gap-16">
             <div>
-              <p className="font-mono-custom text-[10px] tracking-[.14em]">2027 · {placeLine.toUpperCase()}</p>
-              <h1 className="font-display mt-4 text-balance text-[clamp(3.2rem,7vw,5.6rem)] font-bold leading-[.9] tracking-[-.06em]">Five students.<br /><span className="text-[hsl(var(--primary))]">One rocket.</span></h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed">American Rocketry Challenge, also called TARC, 2027. Five students from {placeLine}, led by Hassan Zaanoun. Move, and the rocket pitches after you.</p>
+              <p className="text-sm font-semibold text-[hsl(var(--primary))]">2027 · {placeLine}</p>
+              <h1 className="font-display mt-3 text-5xl font-medium leading-[1.05] tracking-[-.03em] sm:text-6xl">American Rocketry Challenge</h1>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">Also called TARC. Five students from {placeLine}, led by Hassan Zaanoun. We participate. Move the pointer and the rocket pitches toward it.</p>
               <p className="mt-5">
-                <a href="https://www.rocketrychallenge.org/" target="_blank" rel="noreferrer" className="font-semibold underline decoration-[hsl(var(--foreground))] underline-offset-4" data-testid="link-official-arc">American Rocketry Challenge site</a>
+                <a href="https://www.rocketrychallenge.org/" target="_blank" rel="noreferrer" className="font-semibold underline underline-offset-4" data-testid="link-official-arc">American Rocketry Challenge site</a>
               </p>
             </div>
             <ArcRocket />
           </div>
         </section>
-        <section className="paper-grid py-20 sm:py-28">
+        <section className="border-t border-[hsl(var(--border))] py-16 sm:py-24">
           <div className="section-wrap">
-            <p className="eyebrow mb-5 text-[hsl(var(--primary))]">The crew</p>
-            <h2 className="font-display max-w-3xl text-4xl font-bold tracking-[-.05em] sm:text-6xl">A five-person team from <span className="text-[hsl(var(--primary))]">Monroe.</span></h2>
-            <dl className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {[
-                ['Season', '2027'],
-                ['Team', '5 students'],
-                ['Place', placeLine],
-                ['Lead', 'Hassan Zaanoun'],
-              ].map(([label, value]) => (
-                <div key={label} className="rounded-[1.4rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--card))] p-5 shadow-[5px_5px_0_hsl(var(--foreground))]">
-                  <dt className="font-mono-custom text-[10px] tracking-[.14em] text-[hsl(var(--primary))]">{label}</dt>
-                  <dd className="mt-4 font-display text-2xl font-bold tracking-[-.04em]">{value}</dd>
+            <h2 className="font-display text-4xl font-medium tracking-[-.03em]">Five students from Monroe</h2>
+            <dl className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {facts.map(([label, value]) => (
+                <div key={label} className="border-t border-[hsl(var(--foreground))] pt-4">
+                  <dt className="text-sm font-semibold text-[hsl(var(--primary))]">{label}</dt>
+                  <dd className="font-display mt-2 text-2xl font-medium">{value}</dd>
                 </div>
               ))}
             </dl>
-            <p className="mt-8 font-mono-custom text-[10px] tracking-[.14em]" data-testid="text-status-arc">SEASON IN PROGRESS</p>
+            <p className="mt-8 text-sm font-semibold" data-testid="text-status-arc">Season in progress</p>
             <SponsorshipDocument />
           </div>
         </section>
