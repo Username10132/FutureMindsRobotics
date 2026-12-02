@@ -1,6 +1,6 @@
 import { ArcRocket } from '@/components/arc-rocket';
 import { SiteFrame } from '@/components/site-frame';
-import { approvingAdult, placeLine, teamAdult } from '@/data/org';
+import { placeLine } from '@/data/org';
 import { useDocumentTitle } from '@/hooks/use-document-title';
 
 export default function ArcPage() {
@@ -13,7 +13,7 @@ export default function ArcPage() {
             <div>
               <p className="font-mono-custom text-[10px] tracking-[.14em]">2027 · {placeLine.toUpperCase()}</p>
               <h1 className="font-display mt-4 text-balance text-[clamp(3.2rem,7vw,5.6rem)] font-bold leading-[.9] tracking-[-.06em]">Five students.<br /><span className="text-[hsl(var(--primary))]">One rocket.</span></h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed">American Rocketry Challenge, also called TARC, 2027. Five students from {placeLine}, led by Hassan Zaanoun. {teamAdult.name} comes with the team. {approvingAdult.name} is the parent who approves. Move, and the rocket pitches after you.</p>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed">American Rocketry Challenge, also called TARC, 2027. Five students from {placeLine}, led by Hassan Zaanoun. Move, and the rocket pitches after you.</p>
               <p className="mt-5">
                 <a href="https://www.rocketrychallenge.org/" target="_blank" rel="noreferrer" className="font-semibold underline decoration-[hsl(var(--foreground))] underline-offset-4" data-testid="link-official-arc">American Rocketry Challenge site</a>
               </p>
@@ -25,14 +25,12 @@ export default function ArcPage() {
           <div className="section-wrap">
             <p className="eyebrow mb-5 text-[hsl(var(--primary))]">The crew</p>
             <h2 className="font-display max-w-3xl text-4xl font-bold tracking-[-.05em] sm:text-6xl">A five-person team from <span className="text-[hsl(var(--primary))]">Monroe.</span></h2>
-            <dl className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <dl className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {[
                 ['Season', '2027'],
                 ['Team', '5 students'],
                 ['Place', placeLine],
                 ['Lead', 'Hassan Zaanoun'],
-                ['Comes with the team', teamAdult.name],
-                ['Parent approval', approvingAdult.name],
               ].map(([label, value]) => (
                 <div key={label} className="rounded-[1.4rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--card))] p-5 shadow-[5px_5px_0_hsl(var(--foreground))]">
                   <dt className="font-mono-custom text-[10px] tracking-[.14em] text-[hsl(var(--primary))]">{label}</dt>

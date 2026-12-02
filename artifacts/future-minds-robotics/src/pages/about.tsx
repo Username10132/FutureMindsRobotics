@@ -37,7 +37,6 @@ export default function AboutPage() {
                 <li key={officer.name} className="rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--secondary))] p-6 shadow-[6px_6px_0_hsl(var(--foreground))]">
                   <p className="font-mono-custom text-[10px] tracking-[.14em]">ADULT OFFICER</p>
                   <p className="mt-4 font-display text-3xl font-bold">{officer.name}</p>
-                  <p className="mt-2 text-sm">{officer.detail}</p>
                 </li>
               ))}
             </ul>

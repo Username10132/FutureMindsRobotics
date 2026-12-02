@@ -8,7 +8,7 @@ import { useDocumentTitle } from '@/hooks/use-document-title';
 const programs = [
   { href: '/first-lego-league', kicker: 'Team 62281 · since 2023', title: 'FIRST LEGO League', text: 'High school mentors and grades 4–8. A season of building, explaining, and trying the run again.', testId: 'fll', shift: '' },
   { href: '/moon-base', kicker: '2026–27 · High School', title: 'Moon Base', text: 'Power Generation and Storage, the first of the six NASA topics. The array follows the sun.', testId: 'moon', shift: 'lg:mt-10' },
-  { href: '/arc', kicker: '2027 · Monroe Township', title: 'American Rocketry Challenge', text: 'Five students. Somayah Elsamra comes with the team. Ahmed Zaanoun approves.', testId: 'arc', shift: 'lg:mt-20' },
+  { href: '/arc', kicker: '2027 · Monroe Township', title: 'American Rocketry Challenge', text: 'Five students from Monroe Township.', testId: 'arc', shift: 'lg:mt-20' },
 ];
 
 export default function Home() {
@@ -110,8 +110,7 @@ export default function Home() {
               {adultOfficers.map((officer, index) => (
                 <li key={officer.name} className={`rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] p-7 shadow-[6px_6px_0_hsl(var(--foreground))] ${index === 0 ? 'bg-[hsl(var(--secondary))]' : 'bg-[hsl(var(--card))]'}`}>
                   <p className="font-mono-custom text-[10px] tracking-[.14em]">ADULT OFFICER</p>
-                  <p className="mt-16 font-display text-3xl font-bold tracking-[-.05em]">{officer.name}</p>
-                  <p className="mt-3 text-sm leading-relaxed">{officer.detail}</p>
+                  <p className="mt-10 font-display text-3xl font-bold tracking-[-.05em]">{officer.name}</p>
                 </li>
               ))}
             </ul>
