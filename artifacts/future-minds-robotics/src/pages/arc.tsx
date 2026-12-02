@@ -1,4 +1,3 @@
-import { SponsorshipDocument } from '@/components/help-sponsor';
 import { SiteFrame } from '@/components/site-frame';
 import { placeLine } from '@/data/org';
 import { useDocumentTitle } from '@/hooks/use-document-title';
@@ -36,7 +35,6 @@ export default function ArcPage() {
               ))}
             </dl>
             <p className="mt-8 font-mono-custom text-[10px] tracking-[.14em]" data-testid="text-status-arc">SEASON IN PROGRESS</p>
-            <SponsorshipDocument />
           </div>
         </section>
       </main>

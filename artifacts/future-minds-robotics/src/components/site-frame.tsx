@@ -2,8 +2,9 @@ import { type ReactNode, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'wouter';
 import logoImage from '@assets/future-minds-robotics-logo-clean.png';
-import { useContact } from '@/components/contact-context';
-import { adultOfficers, contactEmail, donateUrl, heroFiscalLine, placeLine, sponsorshipDocumentUrl } from '@/data/org';
+import { ContactModal } from '@/components/contact-modal';
+import { useContact, useContactPanel } from '@/components/contact-context';
+import { adultOfficers, contactEmail, donateUrl, heroFiscalLine, placeLine } from '@/data/org';
 
 export { useContact } from '@/components/contact-context';
 
@@ -35,6 +36,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [location] = useLocation();
   const openContact = useContact();
+  const { closeContact, contactKind, contactNonce } = useContactPanel();
 
   return (
       <div className="site-shell relative min-h-[100dvh] bg-[hsl(var(--background))]" id="top">
@@ -66,6 +68,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
           )}
         </header>
         {children}
+        {contactKind ? <ContactModal key={contactNonce} kind={contactKind} nonce={contactNonce} onClose={closeContact} /> : null}
         <footer className="bg-[hsl(var(--foreground))] py-10 text-[hsl(var(--card))]">
           <div className="section-wrap flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -83,10 +86,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
             </div>
           </div>
           <div className="section-wrap mt-10 flex flex-col justify-between gap-3 border-t border-[hsl(var(--card)/.15)] pt-5 font-mono-custom text-[9px] tracking-[.12em] text-[hsl(var(--card)/.4)] sm:flex-row sm:items-center">
-            <span className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <span>© 2026 FUTURE MINDS ROBOTICS</span>
-              <a href={sponsorshipDocumentUrl} target="_blank" rel="noreferrer" className="underline decoration-[hsl(var(--secondary))] underline-offset-4 hover:text-[hsl(var(--secondary))]" data-testid="link-footer-fiscal-document">Fiscal sponsorship document</a>
-            </span>
+            <span>© 2026 FUTURE MINDS ROBOTICS</span>
             <span>MONROE TOWNSHIP, NEW JERSEY</span>
           </div>
         </footer>

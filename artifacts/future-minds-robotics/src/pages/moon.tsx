@@ -1,4 +1,3 @@
-import { SponsorshipDocument } from '@/components/help-sponsor';
 import { SponsorList } from '@/components/sponsor-list';
 import { SiteFrame } from '@/components/site-frame';
 import { useDocumentTitle } from '@/hooks/use-document-title';
@@ -45,7 +44,6 @@ export default function MoonPage() {
               <h2 className="font-display text-4xl font-bold tracking-[-.05em]">Sponsors</h2>
               <SponsorList />
             </div>
-            <SponsorshipDocument />
           </div>
         </section>
       </main>

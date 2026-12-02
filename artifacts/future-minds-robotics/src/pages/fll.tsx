@@ -4,25 +4,21 @@ import {
   ChevronRight,
   Code2,
   Cpu,
-  HeartHandshake,
   Lightbulb,
   MessageCircle,
   MoveRight,
   Play,
   Send,
   ShieldCheck,
-  Sparkles,
   Trophy,
   UsersRound,
   Wrench,
 } from 'lucide-react';
 import { ChasingRobot } from '@/components/chasing-robot';
 import { SectionHeading } from '@/components/section-heading';
-import { SponsorshipDocument } from '@/components/help-sponsor';
 import { SiteFrame, useContact } from '@/components/site-frame';
-import { composeUrl, contactEmail, donateUrl } from '@/data/org';
+import { composeUrl } from '@/data/org';
 import { useDocumentTitle } from '@/hooks/use-document-title';
-import hassanPhoto from '/profile.jpg';
 import workshopImage from '../../attached_assets/robotics-workshop.jpg';
 
 export default function FllPage() {
@@ -48,7 +44,6 @@ export default function FllPage() {
                 <a href="#why" className="nav-link" data-testid="link-nav-why">Why it matters</a>
                 <a href="#experience" className="nav-link" data-testid="link-nav-experience">The experience</a>
                 <a href="#team" className="nav-link" data-testid="link-nav-team">Team 62281</a>
-                <a href="#about" className="nav-link" data-testid="link-nav-about">About us</a>
               </div>
             </div>
             <div className="relative mx-auto aspect-square w-full max-w-[540px]" aria-hidden="true">
@@ -146,54 +141,10 @@ export default function FllPage() {
           </div>
         </section>
 
-        <section id="about" className="bg-[hsl(var(--background))] py-24 sm:py-32">
-          <div className="section-wrap">
-            <SectionHeading eyebrow="05 / About us" title={<>Hassan and <span className="text-[hsl(var(--primary))]">Rayan.</span></>} body="Hassan Zaanoun and Rayan Singer started FutureMinds Robotics." />
-            <div className="mt-14 grid gap-5 sm:grid-cols-2">
-              <article className="rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--secondary))] p-7 shadow-[6px_6px_0_hsl(var(--foreground))] sm:p-10">
-                <div className="flex items-start justify-between">
-                  <a href="https://www.linkedin.com/in/hassanhfr/" target="_blank" rel="noreferrer" aria-label="View Hassan Zaanoun on LinkedIn" className="block overflow-hidden rounded-2xl border-2 border-[hsl(var(--foreground))] shadow-[4px_4px_0_hsl(var(--foreground))]">
-                    <img src={hassanPhoto} alt="Hassan Zaanoun" className="h-24 w-24 object-cover" />
-                  </a>
-                  <span className="font-mono-custom text-[10px] tracking-[.14em]">FOUNDING TEAM / 01</span>
-                </div>
-                <div className="mt-16">
-                  <p className="eyebrow text-[hsl(var(--primary))]">Student Founder & Captain</p>
-                  <h3 className="mt-3 font-display text-4xl font-bold tracking-[-.06em] sm:text-5xl">Hassan Zaanoun</h3>
-                  <p className="mt-4 max-w-sm text-sm leading-relaxed text-[hsl(var(--foreground)/.72)]">Student at Monroe Township High School. Main coach of FLL team 62281 and founder of FutureMinds Robotics.</p>
-                </div>
-              </article>
-              <article className="rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--card))] p-7 shadow-[6px_6px_0_hsl(var(--foreground))] sm:p-10">
-                <div className="flex items-start justify-between">
-                  <span className="flex h-16 w-16 items-center justify-center rounded-2xl border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--accent))] font-display text-2xl font-bold shadow-[4px_4px_0_hsl(var(--foreground))]">RS</span>
-                  <span className="font-mono-custom text-[10px] tracking-[.14em]">FOUNDING TEAM / 02</span>
-                </div>
-                <div className="mt-16">
-                  <p className="eyebrow text-[hsl(var(--primary))]">Co-founder</p>
-                  <h3 className="mt-3 font-display text-4xl font-bold tracking-[-.06em] sm:text-5xl">Rayan Singer</h3>
-                </div>
-              </article>
-            </div>
-          </div>
-        </section>
-
-        <section className="bg-[hsl(var(--primary))] py-24 text-[hsl(var(--primary-foreground))] sm:py-32">
-          <div className="section-wrap">
-            <p className="eyebrow mb-5 text-[hsl(var(--secondary))]">06 / Help</p>
-            <h2 className="font-display max-w-3xl text-balance text-5xl font-bold leading-[.92] tracking-[-.07em] sm:text-7xl">Volunteer, donate, or email.</h2>
-            <div className="mt-16 grid gap-4 md:grid-cols-3">
-              <button type="button" onClick={() => openContact('volunteer')} className="group rounded-[1.7rem] border-2 border-[hsl(var(--primary-foreground)/.3)] p-7 text-left transition-colors hover:bg-[hsl(var(--primary-foreground)/.1)]" data-testid="button-involved-volunteer"><HeartHandshake size={27} /><h3 className="mt-20 font-display text-3xl font-bold tracking-[-.05em]">Volunteer</h3><p className="mt-3 text-sm leading-relaxed opacity-70">Come to a meeting and help.</p></button>
-              <a href={donateUrl} target="_blank" rel="noreferrer" className="group rounded-[1.7rem] border-2 border-[hsl(var(--primary-foreground)/.3)] p-7 text-left transition-colors hover:bg-[hsl(var(--primary-foreground)/.1)]" data-testid="link-involved-support"><Sparkles size={27} /><h3 className="mt-20 font-display text-3xl font-bold tracking-[-.05em]">Donate</h3><p className="mt-3 text-sm leading-relaxed opacity-70">Donations go to The Hack Foundation for FutureMinds Robotics.</p></a>
-              <button type="button" onClick={() => openContact('contact')} className="group rounded-[1.7rem] border-2 border-[hsl(var(--primary-foreground)/.3)] p-7 text-left transition-colors hover:bg-[hsl(var(--primary-foreground)/.1)]" data-testid="button-involved-connect"><MessageCircle size={27} /><h3 className="mt-20 font-display text-3xl font-bold tracking-[-.05em]">Email</h3><p className="mt-3 text-sm leading-relaxed opacity-70">{contactEmail}</p></button>
-            </div>
-          </div>
-        </section>
-
         <section className="bg-[hsl(var(--secondary))] py-20 sm:py-28">
           <div className="section-wrap text-center">
             <h2 className="font-display mx-auto max-w-4xl text-balance text-5xl font-bold leading-[.92] tracking-[-.07em] sm:text-7xl">Email the team.</h2>
             <a href={composeUrl('FutureMinds Robotics')} target="_blank" rel="noreferrer" className="mt-10 inline-flex items-center gap-2 rounded-full bg-[hsl(var(--foreground))] px-6 py-4 font-semibold text-[hsl(var(--card))] shadow-[5px_5px_0_hsl(var(--primary))] transition-transform hover:-translate-y-1" data-testid="button-closing-contact">Open a channel <Send size={17} /></a>
-            <div className="mx-auto mt-8 max-w-xl"><SponsorshipDocument /></div>
           </div>
         </section>
       </main>
