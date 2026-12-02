@@ -4,6 +4,7 @@ import arcLogo from '@/assets/programs/american-rocketry-challenge.png';
 import fllLogo from '@/assets/programs/first-lego-league-challenge.png';
 import moonLogo from '@/assets/programs/moon-base-challenge.png';
 import hackClubLogo from '@/assets/hack-club-logo.svg';
+import somayahPhoto from '@/assets/somayah.png';
 import { SponsorList } from '@/components/sponsor-list';
 import { SiteFrame, useContact } from '@/components/site-frame';
 import { heroFiscalLine, placeLine, sponsorshipDocumentUrl } from '@/data/org';
@@ -105,6 +106,7 @@ export default function Home() {
             </div>
             <ul className="grid gap-4 sm:grid-cols-2" data-testid="text-adult-officer">
               <li className="rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--secondary))] p-7 shadow-[6px_6px_0_hsl(var(--foreground))]">
+                <img src={somayahPhoto} alt="Somayah E." width={682} height={632} className="mb-4 h-32 w-auto object-contain" />
                 <p className="font-display text-3xl font-bold tracking-[-.05em]">Somayah E.</p>
                 <a href="https://www.linkedin.com/in/somayah-elsamra-mpa-9877201b7/" target="_blank" rel="noreferrer" className="mt-4 inline-block font-semibold underline decoration-[hsl(var(--foreground))] underline-offset-4" data-testid="link-somayah-linkedin">LinkedIn</a>
               </li>
