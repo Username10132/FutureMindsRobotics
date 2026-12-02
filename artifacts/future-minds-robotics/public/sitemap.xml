@@ -31,18 +31,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://futuremindsrobotics.org/shell-eco-marathon</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://futuremindsrobotics.org/vex</loc>
-    <lastmod>2026-12-02</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://futuremindsrobotics.org/arc</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>weekly</changefreq>

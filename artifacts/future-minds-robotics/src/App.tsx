@@ -10,7 +10,6 @@ import FllPage from '@/pages/fll';
 import Home from '@/pages/home';
 import MoonPage from '@/pages/moon';
 import NotFound from '@/pages/not-found';
-import { ShellPage, VexPage } from '@/pages/program-note';
 import SponsorsPage from '@/pages/sponsors';
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 
@@ -41,8 +40,6 @@ function Router() {
         <Route path="/first-lego-league" component={FllPage} />
         <Route path="/moon-base" component={MoonPage} />
         <Route path="/arc" component={ArcPage} />
-        <Route path="/shell-eco-marathon" component={ShellPage} />
-        <Route path="/vex" component={VexPage} />
         <Route path="/sponsors" component={SponsorsPage} />
         <Route path="/about" component={AboutPage} />
         <Route path="/contact" component={ContactPage} />

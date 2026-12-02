@@ -9,8 +9,6 @@ const programs = [
   { href: '/first-lego-league', kicker: 'Team 62281', title: 'FIRST LEGO League', text: 'The original workshop page. Mentors, the robot, and three seasons of awards already on the books.', testId: 'fll' },
   { href: '/moon-base', kicker: '2026–27 · High School', title: 'Moon Base', text: 'Power Generation and Storage, the first of the six topics. Move the sun on the page.', testId: 'moon' },
   { href: '/arc', kicker: '2027 · Monroe Township', title: 'American Rocketry Challenge', text: 'Five students. A parent comes with the team, and a parent approves. The rocket follows your cursor.', testId: 'arc' },
-  { href: '/shell-eco-marathon', kicker: '2027', title: 'Shell Eco-marathon', text: 'Indianapolis Motor Speedway. Season in progress.', testId: 'shell' },
-  { href: '/vex', kicker: 'VEX V5', title: 'VEX Robotics', text: 'We participate. No season or results are posted yet.', testId: 'vex' },
 ];
 
 export default function Home() {
@@ -34,7 +32,7 @@ export default function Home() {
           </div>
           <div className="mt-14 overflow-hidden border-y-2 border-[hsl(var(--foreground)/.15)] py-4">
             <div className="flex w-max animate-[marquee_28s_linear_infinite] gap-10 font-mono-custom text-[10px] tracking-[.16em]">
-              <span>FLL · MOON BASE · SHELL · VEX · ARC</span><span>✦</span><span>ONE ORGANIZATION, MORE THAN ONE TEAM</span><span>✦</span><span>FLL · MOON BASE · SHELL · VEX · ARC</span><span>✦</span><span>ONE ORGANIZATION, MORE THAN ONE TEAM</span>
+              <span>FLL · MOON BASE · ARC</span><span>✦</span><span>ONE ORGANIZATION, MORE THAN ONE TEAM</span><span>✦</span><span>FLL · MOON BASE · ARC</span><span>✦</span><span>ONE ORGANIZATION, MORE THAN ONE TEAM</span>
             </div>
           </div>
         </section>
@@ -72,13 +70,13 @@ export default function Home() {
           <div className="section-wrap">
             <p className="eyebrow mb-5 text-[hsl(var(--secondary))]">02 / The teams</p>
             <h2 id="programs-title" className="font-display max-w-3xl text-balance text-4xl font-bold leading-[.98] tracking-[-.05em] sm:text-6xl">The rocket team is one card. <span className="text-[hsl(var(--secondary))]">Not the whole org.</span></h2>
-            <div className="mt-12 grid gap-4 md:grid-cols-2">
+            <div className="mt-12 grid gap-4 lg:grid-cols-3">
               {programs.map((program) => (
-                <Link key={program.href} href={program.href} className="group rounded-[1.7rem] border border-[hsl(var(--card)/.2)] bg-[hsl(var(--card)/.07)] p-7 transition-transform hover:-translate-y-1" data-testid={`link-home-${program.testId}`}>
+                <Link key={program.href} href={program.href} className="group flex flex-col rounded-[1.7rem] border border-[hsl(var(--card)/.2)] bg-[hsl(var(--card)/.07)] p-7 transition-transform hover:-translate-y-1" data-testid={`link-home-${program.testId}`}>
                   <p className="font-mono-custom text-[10px] tracking-[.14em] text-[hsl(var(--secondary))]">{program.kicker}</p>
                   <h3 className="mt-8 font-display text-3xl font-bold tracking-[-.04em]">{program.title}</h3>
                   <p className="mt-3 max-w-md leading-relaxed text-[hsl(var(--card)/.7)]">{program.text}</p>
-                  <span className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[hsl(var(--secondary))]">Open the tab <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></span>
+                  <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-[hsl(var(--secondary))]">Open the tab <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></span>
                 </Link>
               ))}
             </div>
