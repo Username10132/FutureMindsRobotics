@@ -6,7 +6,7 @@ import moonLogo from '@/assets/programs/moon-base-challenge.png';
 import hackClubLogo from '@/assets/hack-club-logo.svg';
 import { SponsorList } from '@/components/sponsor-list';
 import { SiteFrame, useContact } from '@/components/site-frame';
-import { adultOfficers, fiscalSponsorshipUrl, hcbOrgUrl, heroFiscalLine, placeLine } from '@/data/org';
+import { adultOfficers, heroFiscalLine, placeLine, sponsorshipDocumentUrl } from '@/data/org';
 import { useDocumentTitle } from '@/hooks/use-document-title';
 
 const programs = [
@@ -68,9 +68,7 @@ export default function Home() {
               <p className="mt-4 max-w-2xl text-lg leading-relaxed" data-testid="text-legal-status">FutureMinds Robotics is a fiscally sponsored nonprofit organization through Hack Club. The Hack Foundation (Hack Club Bank) is a 501(c){'\u2060'}(3), EIN 81-2908499. Donations are made to The Hack Foundation for the benefit of FutureMinds Robotics.</p>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[hsl(var(--muted-foreground))]">Fiscal sponsorship is not an endorsement. We are not a Hack Club chapter.</p>
               <p className="mt-4 text-sm">
-                <a href={fiscalSponsorshipUrl} target="_blank" rel="noreferrer" className="font-semibold underline decoration-[hsl(var(--primary))] underline-offset-4">Hack Club fiscal sponsorship</a>
-                {' · '}
-                <a href={hcbOrgUrl} target="_blank" rel="noreferrer" className="font-semibold underline decoration-[hsl(var(--primary))] underline-offset-4">FutureMinds on Hack Club Bank</a>
+                <a href={sponsorshipDocumentUrl} target="_blank" rel="noreferrer" className="font-semibold underline decoration-[hsl(var(--primary))] underline-offset-4" data-testid="link-fiscal-agreement">Official fiscal sponsorship agreement</a>
               </p>
             </div>
           </div>
