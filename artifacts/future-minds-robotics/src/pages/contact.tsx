@@ -7,12 +7,12 @@ export default function ContactPage() {
   return (
     <SiteFrame>
       <main>
-        <section className="pb-20 pt-28 sm:pt-36">
-          <div className="section-wrap">
-            <p className="text-sm font-semibold text-[hsl(var(--primary))]">For sponsors, parents, and competition organizers</p>
-            <h1 className="font-display mt-3 text-5xl font-medium tracking-[-.03em] sm:text-6xl">Contact</h1>
-            <p className="mt-5 text-lg text-[hsl(var(--muted-foreground))]">{placeLine}</p>
-            <a href={composeUrl('FutureMinds Robotics')} target="_blank" rel="noreferrer" className="mt-8 inline-flex rounded-md bg-[hsl(var(--primary))] px-5 py-3 font-semibold text-[hsl(var(--primary-foreground))]" data-testid="text-contact-email">{contactEmail}</a>
+        <section className="noisy bg-[hsl(var(--secondary))] pb-20 pt-32 sm:pt-40">
+          <div className="section-wrap max-w-3xl">
+            <p className="font-mono-custom text-[10px] tracking-[.14em]">FOR SPONSORS, PARENTS, AND COMPETITION ORGANIZERS</p>
+            <h1 className="font-display mt-4 text-5xl font-bold tracking-[-.06em] sm:text-7xl">Contact</h1>
+            <p className="mt-6 text-lg">{placeLine}</p>
+            <a href={composeUrl('FutureMinds Robotics')} target="_blank" rel="noreferrer" className="mt-6 inline-flex rounded-full bg-[hsl(var(--foreground))] px-5 py-3 font-semibold text-[hsl(var(--card))] shadow-[4px_4px_0_hsl(var(--primary))]" data-testid="text-contact-email">{contactEmail}</a>
           </div>
         </section>
       </main>

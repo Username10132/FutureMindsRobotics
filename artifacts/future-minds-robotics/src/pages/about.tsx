@@ -1,5 +1,4 @@
 import { Link } from 'wouter';
-import logoImage from '@assets/future-minds-robotics-logo-clean.png';
 import { SiteFrame } from '@/components/site-frame';
 import { adultOfficers, fiscalSponsorshipUrl, hcbOrgUrl, legalStatus, placeLine } from '@/data/org';
 import { useDocumentTitle } from '@/hooks/use-document-title';
@@ -10,43 +9,38 @@ export default function AboutPage() {
   return (
     <SiteFrame>
       <main>
-        <section className="pb-16 pt-28 sm:pt-36">
-          <div className="section-wrap grid items-center gap-10 lg:grid-cols-[1fr_auto]">
-            <div>
-              <p className="text-sm font-semibold text-[hsl(var(--primary))]">{placeLine}</p>
-              <h1 className="font-display mt-3 max-w-[14ch] text-5xl font-medium leading-[1.05] tracking-[-.03em] sm:text-6xl">Student-led. Adult-backed.</h1>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">FutureMinds Robotics is a student-led youth STEM nonprofit based in {placeLine}, serving middle and high school students from the community.</p>
-            </div>
-            <img src={logoImage} alt="FutureMinds Robotics logo" className="h-36 w-36 object-contain" />
+        <section className="noisy bg-[hsl(var(--secondary))] pb-16 pt-32 sm:pt-40">
+          <div className="section-wrap">
+            <p className="font-mono-custom text-[10px] tracking-[.14em]">{placeLine.toUpperCase()}</p>
+            <h1 className="font-display mt-4 max-w-3xl text-5xl font-bold tracking-[-.06em] sm:text-7xl">Student-led. Adult-backed.</h1>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed">FutureMinds Robotics is a student-led youth STEM nonprofit based in {placeLine}, serving middle and high school students from the community.</p>
           </div>
         </section>
-        <section className="border-t border-[hsl(var(--border))] py-16">
-          <div className="section-wrap grid gap-12 lg:grid-cols-2">
-            <article>
-              <h2 className="font-display text-3xl font-medium">Legal status</h2>
+        <section className="paper-grid py-16">
+          <div className="section-wrap grid gap-5 lg:grid-cols-[1.1fr_.9fr]">
+            <article className="rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--card))] p-7 shadow-[6px_6px_0_hsl(var(--foreground))]">
+              <p className="eyebrow text-[hsl(var(--primary))]">Legal status</p>
               <p className="mt-4 text-lg leading-relaxed" data-testid="text-legal-status">{legalStatus}</p>
               <p className="mt-4 text-sm">
-                <a className="font-semibold underline underline-offset-4" href={fiscalSponsorshipUrl}>Hack Club fiscal sponsorship</a>
-                <span className="px-2 text-[hsl(var(--muted-foreground))]">/</span>
-                <a className="font-semibold underline underline-offset-4" href={hcbOrgUrl}>Hack Club Bank page</a>
+                <a className="font-semibold underline" href={fiscalSponsorshipUrl}>Hack Club fiscal sponsorship</a>
+                {' · '}
+                <a className="font-semibold underline" href={hcbOrgUrl}>Hack Club Bank page</a>
               </p>
             </article>
-            <article>
-              <img src={hassanPhoto} alt="Hassan Zaanoun" className="h-28 w-28 rounded-lg object-cover" />
-              <h2 className="font-display mt-4 text-3xl font-medium">Hassan Zaanoun</h2>
-              <p className="mt-2 leading-relaxed text-[hsl(var(--muted-foreground))]">Student Founder and Captain. Monroe Township High School. Co-founder: Rayan Singer.</p>
+            <article className="rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--primary))] p-7 text-[hsl(var(--primary-foreground))] shadow-[6px_6px_0_hsl(var(--foreground))]">
+              <img src={hassanPhoto} alt="Hassan Zaanoun" className="h-24 w-24 rounded-2xl border-2 border-[hsl(var(--foreground))] object-cover" />
+              <p className="mt-6 font-display text-3xl font-bold tracking-[-.04em]">Hassan Zaanoun</p>
+              <p className="mt-2 text-sm opacity-80">Student Founder and Captain. Monroe Township High School. Co-founder: Rayan Singer.</p>
             </article>
-            <div className="lg:col-span-2">
-              <h2 className="font-display text-3xl font-medium">Adult officers</h2>
-              <ul className="mt-6 grid gap-6 sm:grid-cols-2" data-testid="text-adult-officer">
-                {adultOfficers.map((officer) => (
-                  <li key={officer.name} className="border-t border-[hsl(var(--foreground))] pt-4">
-                    <p className="font-display text-3xl font-medium">{officer.name}</p>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-8 text-sm leading-relaxed text-[hsl(var(--muted-foreground))]">Open to students in grades 6–12. Participation is free or low-cost. <Link href="/" className="font-semibold text-[hsl(var(--foreground))] underline underline-offset-4">Back home</Link></p>
-            </div>
+            <h2 className="font-display text-4xl font-bold tracking-[-.05em] lg:col-span-2">Adult officers</h2>
+            <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-2" data-testid="text-adult-officer">
+              {adultOfficers.map((officer) => (
+                <li key={officer.name} className="rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--secondary))] p-6 shadow-[6px_6px_0_hsl(var(--foreground))]">
+                  <p className="font-display text-3xl font-bold">{officer.name}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="text-sm lg:col-span-2">Open to students in grades 6–12. Participation is free or low-cost. <Link href="/" className="font-semibold underline">Back home</Link></p>
           </div>
         </section>
       </main>

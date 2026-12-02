@@ -37,8 +37,9 @@ export function ArcRocket() {
           const moveX = next.x - current.x;
           const moveY = next.y - current.y;
           headingRef.current = Math.atan2(moveX, -moveY) * (180 / Math.PI);
-          if (enabledRef.current && nextId === 0) {
-            nextId = 1;
+          if (enabledRef.current) {
+            puffsRef.current.push({ id: nextId++, x: current.x, y: current.y + 36, born: now });
+            if (puffsRef.current.length > 28) puffsRef.current.splice(0, puffsRef.current.length - 28);
           }
           currentRef.current = next;
         }
@@ -74,38 +75,45 @@ export function ArcRocket() {
     <div
       ref={stageRef}
       onPointerMove={(event) => aim(event.clientX, event.clientY)}
-      className="relative aspect-[4/3] w-full cursor-crosshair overflow-hidden rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--card))] sm:aspect-[5/4]"
+      className="relative aspect-[5/4] w-full cursor-crosshair overflow-hidden rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--secondary))] shadow-[8px_8px_0_hsl(var(--foreground))]"
       data-testid="arc-rocket-stage"
-      role="group"
+      role="img"
       aria-label="Interactive model rocket. Move the pointer and the rocket pitches toward it."
     >
       <svg viewBox="0 0 640 480" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
-        <line x1="48" y1="400" x2="592" y2="400" stroke="#1a1814" strokeWidth="1" />
+        <rect x="70" y="400" width="500" height="46" rx="8" fill="#111827" />
+        {Array.from({ length: 8 }, (_, index) => <circle key={index} cx={108 + index * 58} cy="423" r="10" fill="#13b8ca" stroke="#f8f4e8" strokeWidth="3" />)}
+        <rect x="286" y="360" width="68" height="48" fill="#d70b87" stroke="#111827" strokeWidth="6" />
       </svg>
       {puffs.map((puff) => {
         const age = Math.min(1, (performance.now() - puff.born) / 700);
-        return <span key={puff.id} className="absolute h-1.5 w-1.5 rounded-full bg-[hsl(var(--foreground))]" style={{ left: puff.x, top: puff.y, opacity: 0.35 * (1 - age), transform: `translate(-50%, 0) scale(${1 + age})` }} />;
+        return <span key={puff.id} className="absolute h-3 w-3 rounded-full bg-[#f3c323]" style={{ left: puff.x, top: puff.y, opacity: 1 - age, transform: `translate(-50%, 0) scale(${1 + age})` }} />;
       })}
       <div className="pointer-events-none absolute" style={{ left: rocket.x, top: rocket.y, transform: `translate(-50%, -50%) rotate(${rocket.angle}deg)` }}>
-        <svg viewBox="0 0 90 180" className="h-40 w-auto overflow-visible sm:h-64" aria-hidden="true">
-          <polygon points="45,6 62,48 28,48" fill="#1c4a38" />
-          <rect x="28" y="48" width="34" height="78" fill="#f7f4ee" stroke="#1a1814" strokeWidth="1.5" />
-          <circle cx="45" cy="72" r="6" fill="none" stroke="#1a1814" strokeWidth="1.25" />
-          <polygon points="28,100 12,140 28,126" fill="none" stroke="#1a1814" strokeWidth="1.5" />
-          <polygon points="62,100 78,140 62,126" fill="none" stroke="#1a1814" strokeWidth="1.5" />
+        <svg viewBox="0 0 90 180" className="h-40 w-auto overflow-visible" aria-hidden="true">
+          <polygon points="45,8 70,58 20,58" fill="#d70b87" stroke="#111827" strokeWidth="6" strokeLinejoin="round" />
+          <rect x="18" y="54" width="54" height="78" rx="8" fill="#111827" transform="translate(4 4)" />
+          <rect x="18" y="52" width="54" height="78" rx="8" fill="#f8f4e8" stroke="#111827" strokeWidth="6" />
+          <rect x="18" y="78" width="54" height="16" fill="#13b8ca" />
+          <circle cx="45" cy="70" r="9" fill="#f3c323" stroke="#111827" strokeWidth="5" />
+          <rect x="24" y="100" width="10" height="10" rx="2" fill="#d70b87" stroke="#111827" strokeWidth="3" />
+          <rect x="56" y="100" width="10" height="10" rx="2" fill="#d70b87" stroke="#111827" strokeWidth="3" />
+          <polygon points="18,108 0,150 22,128" fill="#13b8ca" stroke="#111827" strokeWidth="6" strokeLinejoin="round" />
+          <polygon points="72,108 90,150 68,128" fill="#13b8ca" stroke="#111827" strokeWidth="6" strokeLinejoin="round" />
+          {rocket.on && <polygon points="32,130 58,130 45,168" fill="#f5a14a" stroke="#111827" strokeWidth="5" strokeLinejoin="round" />}
         </svg>
       </div>
       <button
         type="button"
         onClick={() => { enabledRef.current = !enabledRef.current; setRocket((current) => ({ ...current, on: enabledRef.current })); }}
         aria-pressed={rocket.on}
-        className="absolute right-3 top-3 z-10 inline-flex items-center gap-2 rounded-md border border-[hsl(var(--border))] bg-[hsl(var(--background))] px-3 py-2 text-[11px] font-semibold tracking-wide"
+        className="absolute right-3 top-3 z-10 inline-flex items-center gap-2 rounded-xl border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--card))] px-3 py-2 font-mono-custom text-[10px] shadow-[3px_3px_0_hsl(var(--foreground))]"
         data-testid="button-arc-rocket"
       >
         <span className={`inline-block h-2 w-2 rounded-full ${rocket.on ? 'bg-[hsl(var(--primary))]' : 'bg-[hsl(var(--accent))]'}`} />
-        {rocket.on ? 'Tracking' : 'Paused'}
+        {rocket.on ? 'ROCKET ON' : 'ROCKET OFF'}
       </button>
-      <p className="absolute bottom-3 left-4 text-xs font-semibold tracking-wide">Altitude {altitude}</p>
+      <p className="absolute bottom-4 left-4 font-mono-custom text-[10px] tracking-[.12em]">ALTITUDE {altitude}</p>
     </div>
   );
 }
