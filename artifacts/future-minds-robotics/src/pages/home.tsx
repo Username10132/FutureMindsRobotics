@@ -61,7 +61,7 @@ export default function Home() {
           <div className="section-wrap grid gap-12 lg:grid-cols-[.85fr_1.15fr]">
             <div>
               <p className="eyebrow mb-5 text-[hsl(var(--primary))]">Fiscal sponsorship</p>
-              <h2 id="sponsor-title" className="font-display text-balance text-4xl font-bold leading-[.98] tracking-[-.05em] sm:text-6xl">The Hack Foundation holds the money.</h2>
+              <h2 id="sponsor-title" className="font-display text-balance text-4xl font-bold leading-[.98] tracking-[-.05em] sm:text-6xl">Fiscal sponsorship.</h2>
             </div>
             <div className="grid gap-4">
               <p className="rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--card))] p-6 text-lg leading-relaxed shadow-[6px_6px_0_hsl(var(--foreground))]" data-testid="text-legal-status">{legalStatus}</p>
