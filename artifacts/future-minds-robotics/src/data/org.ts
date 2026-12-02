@@ -15,6 +15,21 @@ export const legalStatus =
 
 export const contactEmail = 'robotics.futureminds@gmail.com';
 
-export const adultOfficer = "Hassan Zaanoun's mother, a public school teacher";
+export type AdultOfficer = {
+  name: string;
+  detail: string;
+};
+
+export const teamAdult: AdultOfficer = {
+  name: 'Somayah Elsamra',
+  detail: 'Comes with the team. Public school teacher.',
+};
+
+export const approvingAdult: AdultOfficer = {
+  name: 'Ahmed Zaanoun',
+  detail: 'Parent who approves the American Rocketry Challenge team.',
+};
+
+export const adultOfficers: readonly AdultOfficer[] = [teamAdult, approvingAdult];
 
 export const placeLine = 'Monroe Township, New Jersey';

@@ -1,3 +1,5 @@
+import { approvingAdult, teamAdult } from './org';
+
 export type TeamAward = {
   year: string;
   name: string;
@@ -124,7 +126,7 @@ export const teams: TeamPageData[] = [
     summary:
       '2027 season. A Monroe Township, New Jersey team of five students, led by Hassan Zaanoun.',
     overview:
-      'We participate in the American Rocketry Challenge, also called TARC, for the 2027 season. The team is five students from Monroe Township, New Jersey, led by Hassan Zaanoun.',
+      `We participate in the American Rocketry Challenge, also called TARC, for the 2027 season. The team is five students from Monroe Township, New Jersey, led by Hassan Zaanoun. ${teamAdult.name} comes with the team. ${approvingAdult.name} is the parent who approves.`,
     goal: 'Compete in the 2027 American Rocketry Challenge as a five-student team led by Hassan Zaanoun.',
     status: 'Season in progress.',
     externalHref: 'https://www.rocketrychallenge.org/',
@@ -134,6 +136,8 @@ export const teams: TeamPageData[] = [
       { label: 'Team', value: '5 students' },
       { label: 'Place', value: 'Monroe Township, New Jersey' },
       { label: 'Lead', value: 'Hassan Zaanoun' },
+      { label: 'Comes with the team', value: teamAdult.name },
+      { label: 'Parent approval', value: approvingAdult.name },
     ],
     photoSlot: 'The rocket, or the team with it',
   },

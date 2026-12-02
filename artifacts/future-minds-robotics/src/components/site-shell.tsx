@@ -1,7 +1,7 @@
 import { type ReactNode, useEffect, useState } from 'react';
 import { Link, useLocation } from 'wouter';
 import logoImage from '@assets/future-minds-robotics-logo-clean.png';
-import { contactEmail, donateUrl, heroFiscalLine, placeLine } from '@/data/org';
+import { adultOfficers, contactEmail, donateUrl, heroFiscalLine, placeLine } from '@/data/org';
 import { orgNav, programNav, type NavItem } from '@/data/teams';
 
 function isCurrent(location: string, href: string) {
@@ -135,6 +135,9 @@ export function SiteShell({ children }: { children: ReactNode }) {
             <p className="mt-4 max-w-md text-sm leading-relaxed text-[hsl(var(--card)/.85)]">{heroFiscalLine}</p>
             <p className="mt-4 text-sm">
               Email: <a className="underline" href={`mailto:${contactEmail}`} data-testid="text-footer-email">{contactEmail}</a>
+            </p>
+            <p className="mt-2 text-sm" data-testid="text-footer-adult-officers">
+              Adult officers: {adultOfficers.map((officer) => officer.name).join(' and ')}.
             </p>
           </div>
           <div className="flex flex-col gap-2 text-sm">

@@ -3,7 +3,7 @@ import buildPhoto from '@assets/IMG_3548_1788480031837.jpeg';
 import { PhotoSlot } from '@/components/photo-slot';
 import { SiteShell } from '@/components/site-shell';
 import { SponsorList } from '@/components/sponsor-list';
-import { adultOfficer, contactEmail, heroFiscalLine, mission } from '@/data/org';
+import { adultOfficers, contactEmail, heroFiscalLine, mission } from '@/data/org';
 import { sponsorsPath, teams } from '@/data/teams';
 import { useDocumentTitle } from '@/hooks/use-document-title';
 
@@ -21,7 +21,9 @@ export default function Home() {
           <p className="mt-4 max-w-xl text-xl leading-snug">{mission}</p>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-[hsl(var(--foreground)/.8)]" data-testid="text-fiscal-hero">{heroFiscalLine}</p>
           <p className="mt-2 text-sm">Email: <a className="letter-link underline" href={`mailto:${contactEmail}`}>{contactEmail}</a></p>
-          <p className="mt-1 text-sm" data-testid="text-home-adult-officer">Adult officer: {adultOfficer}.</p>
+          <p className="mt-1 text-sm" data-testid="text-home-adult-officer">
+            Adult officers: {adultOfficers.map((officer) => officer.name).join(' and ')}.
+          </p>
         </div>
         <figure>
           <img src={buildPhoto} alt="A LEGO robot from the team's build photos, sitting on carpet" className="aspect-[4/3] w-full object-cover" />
