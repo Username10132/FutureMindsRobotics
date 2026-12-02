@@ -1,7 +1,7 @@
 import hassanPhoto from '/profile.jpg';
 import { PhotoSlot } from '@/components/photo-slot';
 import { SiteShell } from '@/components/site-shell';
-import { adultOfficerPlaceholder, fiscalSponsorshipUrl, hcbOrgUrl, legalStatus, placeLine } from '@/data/org';
+import { adultOfficer, fiscalSponsorshipUrl, hcbOrgUrl, legalStatus, placeLine } from '@/data/org';
 import { useDocumentTitle } from '@/hooks/use-document-title';
 
 export default function AboutPage() {
@@ -39,7 +39,7 @@ export default function AboutPage() {
                 <p className="mt-3 text-sm">Co-founder: Rayan Singer</p>
               </div>
             </div>
-            <p className="mt-4" data-testid="text-adult-officer">Adult Officer: {adultOfficerPlaceholder}</p>
+            <p className="mt-4" data-testid="text-adult-officer">Adult officer: {adultOfficer}. She is the adult leader.</p>
           </section>
 
           <section className="mt-8 border-t border-[hsl(var(--border))] pt-6" aria-labelledby="community-title">

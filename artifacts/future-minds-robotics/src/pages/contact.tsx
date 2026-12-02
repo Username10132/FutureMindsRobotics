@@ -1,5 +1,5 @@
 import { SiteShell } from '@/components/site-shell';
-import { contactEmailPlaceholder, placeLine } from '@/data/org';
+import { contactEmail, placeLine } from '@/data/org';
 import { useDocumentTitle } from '@/hooks/use-document-title';
 
 export default function ContactPage() {
@@ -10,7 +10,7 @@ export default function ContactPage() {
         <h1 className="font-display text-5xl">Contact</h1>
         <p className="mt-4 text-lg">For sponsors, parents, and competition organizers.</p>
         <p className="mt-6 text-lg">
-          Email: <span className="font-semibold" data-testid="text-contact-email">{contactEmailPlaceholder}</span>
+          Email: <a className="letter-link font-semibold underline" href={`mailto:${contactEmail}`} data-testid="text-contact-email">{contactEmail}</a>
         </p>
         <p className="mt-2 text-[hsl(var(--muted-foreground))]">{placeLine}</p>
       </article>
