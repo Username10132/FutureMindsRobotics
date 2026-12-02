@@ -28,11 +28,11 @@ export type AdultOfficer = {
 };
 
 export const teamAdult: AdultOfficer = {
-  name: 'Somayah Elsamra',
+  name: 'Somayah E.',
 };
 
 export const approvingAdult: AdultOfficer = {
-  name: 'Ahmed Zaanoun',
+  name: 'Ahmed Z.',
 };
 
 export const adultOfficers: readonly AdultOfficer[] = [teamAdult, approvingAdult];
