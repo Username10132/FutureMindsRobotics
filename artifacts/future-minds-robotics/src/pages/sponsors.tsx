@@ -15,36 +15,6 @@ function sponsorTestId(name: string) {
   return `link-sponsor-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
 }
 
-function CardSpark({ id }: { id: CompetitionId }) {
-  switch (id) {
-    case 'fll':
-      return (
-        <div aria-hidden="true" className="pointer-events-none absolute bottom-8 right-8 hidden h-16 w-24 sm:block">
-          <span className="absolute right-8 top-0 block h-9 w-9 rounded-xl border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--card))] shadow-[3px_3px_0_hsl(var(--foreground))]" />
-          <span className="absolute right-0 top-5 block h-9 w-9 rotate-12 rounded-xl border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--secondary))] shadow-[3px_3px_0_hsl(var(--foreground))]" />
-        </div>
-      );
-    case 'moon-base':
-      return (
-        <div aria-hidden="true" className="pointer-events-none absolute bottom-10 right-10 hidden h-24 w-24 sm:block">
-          <span className="absolute inset-2 rounded-full border-2 border-dashed border-[hsl(var(--primary-foreground)/.55)]" />
-          <span className="absolute left-1/2 top-0 block h-5 w-5 -translate-x-1/2 rounded-full border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--secondary))] shadow-[3px_3px_0_hsl(var(--foreground))]" />
-        </div>
-      );
-    case 'arc':
-      return (
-        <div aria-hidden="true" className="pointer-events-none absolute bottom-8 right-10 hidden items-end gap-3 sm:flex">
-          <span className="mb-1 block h-10 w-10 rotate-12 rounded-2xl border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--card))] shadow-[3px_3px_0_hsl(var(--foreground))]" />
-          <span className="font-display text-5xl leading-none text-[hsl(var(--foreground))]">✦</span>
-        </div>
-      );
-    default: {
-      const unknown: never = id;
-      return unknown;
-    }
-  }
-}
-
 function SponsorMark({ sponsor }: { sponsor: Sponsor }) {
   const dark = sponsor.surface === 'dark';
   return (
@@ -53,7 +23,7 @@ function SponsorMark({ sponsor }: { sponsor: Sponsor }) {
       target="_blank"
       rel="noreferrer"
       data-testid={sponsorTestId(sponsor.name)}
-      className={`flex min-w-[240px] -rotate-1 flex-col items-start gap-4 rounded-[1.4rem] border-2 border-[hsl(var(--foreground))] px-6 py-6 shadow-[6px_6px_0_hsl(var(--secondary))] transition-transform hover:-translate-y-1 hover:rotate-0 ${dark ? 'bg-[hsl(var(--foreground))]' : 'bg-[hsl(var(--card))]'}`}
+      className={`flex min-w-[240px] flex-col items-start gap-4 rounded-[1.4rem] border-2 border-[hsl(var(--foreground))] px-6 py-6 shadow-[6px_6px_0_hsl(var(--foreground))] transition-transform hover:-translate-y-1 ${dark ? 'bg-[hsl(var(--foreground))]' : 'bg-[hsl(var(--card))]'}`}
     >
       <img src={sponsor.logoSrc} alt={sponsor.alt} className="h-14 w-auto max-w-[220px] object-contain object-left" />
       <span className={`text-sm font-semibold ${dark ? 'text-[hsl(var(--card))]' : 'text-[hsl(var(--foreground))]'}`}>{sponsor.name}</span>
@@ -86,7 +56,6 @@ export default function SponsorsPage() {
                 return (
                   <article key={section.id} className={`relative min-h-[300px] overflow-hidden rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] p-8 shadow-[8px_8px_0_hsl(var(--foreground))] sm:min-h-[360px] sm:p-14 ${mark.tone}`} data-testid={`section-sponsors-${section.id}`}>
                     <p aria-hidden="true" className={`pointer-events-none absolute -right-2 -top-10 font-display text-[9rem] font-bold leading-none tracking-[-.08em] sm:text-[12rem] ${mark.wash}`}>{mark.index}</p>
-                    <CardSpark id={section.id} />
                     <div className="relative flex min-h-[236px] flex-col items-start gap-10 sm:min-h-[248px]">
                       <div>
                         <p className="font-mono-custom text-[10px] tracking-[.16em]">{mark.index}</p>
@@ -105,7 +74,7 @@ export default function SponsorsPage() {
                         </ul>
                       ) : null}
                       {openToFirst ? (
-                        <button type="button" onClick={() => openContact('contact')} className="inline-flex w-fit shrink-0 rotate-1 items-center rounded-full border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--foreground))] px-6 py-4 text-lg font-semibold text-[hsl(var(--card))] shadow-[5px_5px_0_hsl(var(--primary))] transition-transform hover:-translate-y-1 hover:rotate-0" data-testid={`button-first-sponsor-${section.id}`}>Want to be our first sponsor?</button>
+                        <button type="button" onClick={() => openContact('contact')} className="inline-flex w-fit shrink-0 items-center rounded-full border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--foreground))] px-6 py-4 text-lg font-semibold text-[hsl(var(--card))] shadow-[5px_5px_0_hsl(var(--primary))] transition-transform hover:-translate-y-1" data-testid={`button-first-sponsor-${section.id}`}>Want to be our first sponsor?</button>
                       ) : null}
                     </div>
                   </article>
