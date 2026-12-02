@@ -3,9 +3,10 @@ import { Link } from 'wouter';
 import arcLogo from '@/assets/programs/american-rocketry-challenge.png';
 import fllLogo from '@/assets/programs/first-lego-league-challenge.png';
 import moonLogo from '@/assets/programs/moon-base-challenge.png';
+import hackClubLogo from '@/assets/hack-club-logo.svg';
 import { SponsorList } from '@/components/sponsor-list';
 import { SiteFrame, useContact } from '@/components/site-frame';
-import { adultOfficers, fiscalSponsorshipUrl, hcbOrgUrl, heroFiscalLine, legalStatus, placeLine } from '@/data/org';
+import { adultOfficers, fiscalSponsorshipUrl, hcbOrgUrl, heroFiscalLine, placeLine } from '@/data/org';
 import { useDocumentTitle } from '@/hooks/use-document-title';
 
 const programs = [
@@ -58,26 +59,15 @@ export default function Home() {
         </section>
 
         <section id="sponsorship" className="paper-grid py-24 sm:py-32" aria-labelledby="sponsor-title">
-          <div className="section-wrap grid gap-12 lg:grid-cols-[.85fr_1.15fr]">
+          <div className="section-wrap grid items-center gap-8 sm:grid-cols-[auto_1fr] sm:gap-12">
+            <a href="https://hackclub.com" target="_blank" rel="noreferrer" data-testid="link-hack-club">
+              <img src={hackClubLogo} alt="Hack Club logo" width={280} height={158} className="h-20 w-auto" />
+            </a>
             <div>
-              <p className="eyebrow mb-5 text-[hsl(var(--primary))]">Fiscal sponsorship</p>
-              <h2 id="sponsor-title" className="font-display text-balance text-4xl font-bold leading-[.98] tracking-[-.05em] sm:text-6xl">Fiscal sponsorship.</h2>
-            </div>
-            <div className="grid gap-4">
-              <p className="rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--card))] p-6 text-lg leading-relaxed shadow-[6px_6px_0_hsl(var(--foreground))]" data-testid="text-legal-status">{legalStatus}</p>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <article className="rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--primary))] p-6 text-[hsl(var(--primary-foreground))] shadow-[6px_6px_0_hsl(var(--foreground))]">
-                  <p className="font-mono-custom text-[10px] tracking-[.14em]">HACK CLUB BANK</p>
-                  <p className="mt-6 font-display text-2xl font-bold tracking-[-.04em]">Donations</p>
-                  <p className="mt-3 text-sm leading-relaxed opacity-80">Donations are made to The Hack Foundation for the benefit of FutureMinds Robotics.</p>
-                </article>
-                <article className="rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--accent))] p-6 shadow-[6px_6px_0_hsl(var(--foreground))]">
-                  <p className="font-mono-custom text-[10px] tracking-[.14em]">NOT A CHAPTER</p>
-                  <p className="mt-6 font-display text-2xl font-bold tracking-[-.04em]">Students run the teams.</p>
-                  <p className="mt-3 text-sm leading-relaxed">Fiscal sponsorship is not an endorsement. We are not a Hack Club chapter.</p>
-                </article>
-              </div>
-              <p className="text-sm">
+              <h2 id="sponsor-title" className="font-display text-balance text-4xl font-bold leading-[.98] tracking-[-.05em] sm:text-5xl">Fiscal sponsorship.</h2>
+              <p className="mt-4 max-w-2xl text-lg leading-relaxed" data-testid="text-legal-status">FutureMinds Robotics is a fiscally sponsored nonprofit organization through Hack Club. The Hack Foundation (Hack Club Bank) is a 501(c){'\u2060'}(3), EIN 81-2908499. Donations are made to The Hack Foundation for the benefit of FutureMinds Robotics.</p>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[hsl(var(--muted-foreground))]">Fiscal sponsorship is not an endorsement. We are not a Hack Club chapter.</p>
+              <p className="mt-4 text-sm">
                 <a href={fiscalSponsorshipUrl} target="_blank" rel="noreferrer" className="font-semibold underline decoration-[hsl(var(--primary))] underline-offset-4">Hack Club fiscal sponsorship</a>
                 {' · '}
                 <a href={hcbOrgUrl} target="_blank" rel="noreferrer" className="font-semibold underline decoration-[hsl(var(--primary))] underline-offset-4">FutureMinds on Hack Club Bank</a>
