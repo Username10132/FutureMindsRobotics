@@ -6,7 +6,7 @@ import moonLogo from '@/assets/programs/moon-base-challenge.png';
 import hackClubLogo from '@/assets/hack-club-logo.svg';
 import { SponsorList } from '@/components/sponsor-list';
 import { SiteFrame, useContact } from '@/components/site-frame';
-import { adultOfficers, heroFiscalLine, placeLine, sponsorshipDocumentUrl } from '@/data/org';
+import { heroFiscalLine, placeLine, sponsorshipDocumentUrl } from '@/data/org';
 import { useDocumentTitle } from '@/hooks/use-document-title';
 
 const programs = [
@@ -104,10 +104,10 @@ export default function Home() {
               <h2 id="officers-title" className="font-display text-4xl font-bold leading-[.98] tracking-[-.05em] sm:text-6xl">Adult officers</h2>
               <p className="mt-6 max-w-md text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">Open to students in grades 6–12. Participation is free or low-cost, funded by sponsors and donations.</p>
             </div>
-            <ul className="grid gap-4 sm:grid-cols-2" data-testid="text-adult-officer">
-              {adultOfficers.map((officer, index) => (
-                <li key={officer.name} className={`rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] p-7 shadow-[6px_6px_0_hsl(var(--foreground))] ${index === 0 ? 'bg-[hsl(var(--secondary))]' : 'bg-[hsl(var(--card))]'}`}>
-                  <p className="font-display text-3xl font-bold tracking-[-.05em]">{officer.name}</p>
+              <ul className="flex w-fit flex-wrap items-start gap-3 self-start" data-testid="text-adult-officer">
+              {['Somayah E.', 'Ahmed Z.'].map((name, index) => (
+                <li key={name} className={`w-fit rounded-2xl border-2 border-[hsl(var(--foreground))] px-4 py-3 shadow-[4px_4px_0_hsl(var(--foreground))] ${index === 0 ? 'bg-[hsl(var(--secondary))]' : 'bg-[hsl(var(--card))]'}`}>
+                  <p className="font-display text-xl font-bold tracking-[-.04em]">{name}</p>
                 </li>
               ))}
             </ul>
