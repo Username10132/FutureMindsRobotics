@@ -35,8 +35,14 @@ export default function AboutPage() {
             <h2 className="font-display text-4xl font-bold tracking-[-.05em] lg:col-span-2">Adult officers</h2>
             <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-2" data-testid="text-adult-officer">
               {adultOfficers.map((officer) => (
-                <li key={officer.name} className="rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--secondary))] p-6 shadow-[6px_6px_0_hsl(var(--foreground))]">
-                  <p className="font-display text-3xl font-bold">{officer.name}</p>
+                <li key={officer.name} className="rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--secondary))] shadow-[6px_6px_0_hsl(var(--foreground))]">
+                  {officer.name === 'Somayah E.' ? (
+                    <a href="https://www.linkedin.com/in/somayah-elsamra-mpa-9877201b7/" target="_blank" rel="noreferrer" className="block h-full p-6" data-testid="link-somayah-linkedin" aria-label="Somayah E. on LinkedIn">
+                      <p className="font-display text-3xl font-bold">{officer.name}</p>
+                    </a>
+                  ) : (
+                    <p className="p-6 font-display text-3xl font-bold">{officer.name}</p>
+                  )}
                 </li>
               ))}
             </ul>

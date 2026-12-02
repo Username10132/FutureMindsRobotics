@@ -102,14 +102,16 @@ export default function Home() {
             <div>
               <p className="eyebrow mb-5 text-[hsl(var(--primary))]">03 / Adults</p>
               <h2 id="officers-title" className="font-display text-4xl font-bold leading-[.98] tracking-[-.05em] sm:text-6xl">Adult officers</h2>
-              <p className="mt-6 max-w-md text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">Open to students in grades 6–12. Participation is free or low-cost, funded by sponsors and donations.</p>
             </div>
-              <ul className="flex w-fit flex-wrap items-start gap-3 self-start" data-testid="text-adult-officer">
-              {['Somayah E.', 'Ahmed Z.'].map((name, index) => (
-                <li key={name} className={`w-fit rounded-2xl border-2 border-[hsl(var(--foreground))] px-4 py-3 shadow-[4px_4px_0_hsl(var(--foreground))] ${index === 0 ? 'bg-[hsl(var(--secondary))]' : 'bg-[hsl(var(--card))]'}`}>
-                  <p className="font-display text-xl font-bold tracking-[-.04em]">{name}</p>
-                </li>
-              ))}
+            <ul className="grid gap-4 sm:grid-cols-2" data-testid="text-adult-officer">
+              <li className="rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--secondary))] shadow-[6px_6px_0_hsl(var(--foreground))]">
+                <a href="https://www.linkedin.com/in/somayah-elsamra-mpa-9877201b7/" target="_blank" rel="noreferrer" className="block h-full p-7" data-testid="link-somayah-linkedin" aria-label="Somayah E. on LinkedIn">
+                  <p className="font-display text-3xl font-bold tracking-[-.05em]">Somayah E.</p>
+                </a>
+              </li>
+              <li className="rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--card))] p-7 shadow-[6px_6px_0_hsl(var(--foreground))]">
+                <p className="font-display text-3xl font-bold tracking-[-.05em]">Ahmed Z.</p>
+              </li>
             </ul>
           </div>
         </section>
