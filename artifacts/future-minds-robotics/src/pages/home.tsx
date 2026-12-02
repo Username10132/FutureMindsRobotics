@@ -117,9 +117,9 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="sponsors" className="bg-[hsl(var(--accent))] py-16 sm:py-20">
+        <section id="sponsors" className="bg-[hsl(var(--accent))] py-12 sm:py-16">
           <div className="section-wrap">
-            <Link href="/sponsors" className="flex w-full items-center justify-center rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--foreground))] px-8 py-10 text-center font-display text-4xl font-bold tracking-[-.04em] text-[hsl(var(--card))] shadow-[6px_6px_0_hsl(var(--foreground))] sm:py-14 sm:text-6xl" data-testid="link-home-sponsors">Check out our sponsors</Link>
+            <Link href="/sponsors" className="inline-flex items-center gap-2 rounded-full bg-[hsl(var(--foreground))] px-5 py-3.5 font-semibold text-[hsl(var(--card))] shadow-[4px_4px_0_hsl(var(--primary))] transition-transform hover:-translate-y-1" data-testid="link-home-sponsors">Check out our sponsors</Link>
           </div>
         </section>
       </main>
