@@ -73,7 +73,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
               <p className="mt-5 max-w-md text-sm leading-relaxed text-[hsl(var(--card)/.7)]">{heroFiscalLine}</p>
               <p className="mt-3 text-sm text-[hsl(var(--card)/.7)]">{placeLine}</p>
               <p className="mt-2 text-sm">Email: <a className="underline decoration-[hsl(var(--secondary))] underline-offset-4" href={`mailto:${contactEmail}`} data-testid="text-footer-email">{contactEmail}</a></p>
-              <p className="mt-2 text-sm text-[hsl(var(--card)/.7)]" data-testid="text-footer-adult-officers">Adult officers: {adultOfficers.map((officer) => officer.name).join(' and ')}.</p>
+              <p className="mt-2 text-sm text-[hsl(var(--card)/.7)]" data-testid="text-footer-adult-officers">Adult officers: {adultOfficers.map((officer) => officer.name).join(' and ')}</p>
             </div>
             <div className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-[hsl(var(--card)/.75)]">
               {tabs.map((tab) => (
