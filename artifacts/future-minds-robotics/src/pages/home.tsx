@@ -59,9 +59,9 @@ export default function Home() {
         </section>
 
         <section id="sponsorship" className="paper-grid py-24 sm:py-32" aria-labelledby="sponsor-title">
-          <div className="section-wrap grid items-center gap-8 sm:grid-cols-[auto_1fr] sm:gap-12">
+          <div className="section-wrap grid items-center gap-10 sm:grid-cols-[auto_1fr] sm:gap-x-20 lg:gap-x-28">
             <a href="https://hackclub.com" target="_blank" rel="noreferrer" data-testid="link-hack-club">
-              <img src={hackClubLogo} alt="Hack Club logo" width={280} height={158} className="h-20 w-auto" />
+              <img src={hackClubLogo} alt="Hack Club logo" width={280} height={158} className="h-auto w-64 sm:w-80" />
             </a>
             <div>
               <h2 id="sponsor-title" className="font-display text-balance text-4xl font-bold leading-[.98] tracking-[-.05em] sm:text-5xl">Fiscal sponsorship.</h2>
