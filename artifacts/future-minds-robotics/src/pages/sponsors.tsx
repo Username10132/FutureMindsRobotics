@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import arcLogo from '@/assets/programs/american-rocketry-challenge.png';
 import fllLogo from '@/assets/programs/first-lego-league-challenge.png';
 import moonLogo from '@/assets/programs/moon-base-challenge.png';
+import bioennoInk from '@/assets/sponsors/bioenno-power-ink.png';
 import { SiteFrame, useContact } from '@/components/site-frame';
 import { sponsorSections, sponsors, type CompetitionId, type Sponsor } from '@/data/sponsors';
 import { useDocumentTitle } from '@/hooks/use-document-title';
@@ -84,7 +85,7 @@ export default function SponsorsPage() {
   return (
     <SiteFrame>
       <main className="relative isolate">
-        {showBrand && bioenno ? <BioennoField logo={bioenno.logoSrc} /> : null}
+        {showBrand && bioenno ? <BioennoField logo={bioennoInk} /> : null}
         <section className="noisy relative z-10 overflow-hidden bg-[hsl(var(--secondary))] pb-16 pt-32 sm:pb-20 sm:pt-40">
           <div className="pointer-events-none absolute -right-32 top-10 h-[420px] w-[420px] rounded-full border border-[hsl(var(--foreground)/.12)]" />
           <div className="section-wrap relative">
