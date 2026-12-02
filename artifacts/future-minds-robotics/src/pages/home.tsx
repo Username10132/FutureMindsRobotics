@@ -12,7 +12,7 @@ import { useDocumentTitle } from '@/hooks/use-document-title';
 const programs = [
   { href: '/first-lego-league', competitionUrl: 'https://www.firstlegoleague.org/', kicker: 'Team 62281 · since 2023', title: 'FIRST LEGO League', text: 'Team 62281, since 2023. High school mentors and grades 4–8 build a LEGO robot and take it to competition.', testId: 'fll', logo: fllLogo, alt: 'FIRST LEGO League Challenge logo', short: 'FLL' },
   { href: '/moon-base', competitionUrl: 'https://moonbasechallenge.org/', kicker: '2026–27 · High School', title: 'Moon Base', text: 'The NASA Moon Base Challenge asks high school teams to solve one of six problems for a base on the Moon. This team is in the 2026–27 High School Division.', testId: 'moon', logo: moonLogo, alt: 'NASA Moon Base Challenge logo', short: 'Moon Base' },
-  { href: '/arc', competitionUrl: 'https://www.rocketcontest.org/', kicker: '2027 · Monroe Township', title: 'American Rocketry Challenge', text: 'Students design, build, and fly a model rocket to a target altitude and flight time. Five students from Monroe Township, 2027.', testId: 'arc', logo: arcLogo, alt: 'American Rocketry Challenge logo', short: 'ARC' },
+  { href: '/arc', competitionUrl: 'https://www.rocketcontest.org/', kicker: '2027 · Monroe Township', title: 'American Rocketry Challenge', text: 'Students design, build, and fly a model rocket to a target altitude and flight time.', testId: 'arc', logo: arcLogo, alt: 'American Rocketry Challenge logo', short: 'ARC' },
 ];
 
 export default function Home() {
