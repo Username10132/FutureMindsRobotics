@@ -103,10 +103,11 @@ export default function Home() {
             <div>
               <p className="eyebrow mb-5 text-[hsl(var(--primary))]">03 / Adults</p>
               <h2 id="officers-title" className="font-display text-4xl font-bold leading-[.98] tracking-[-.05em] sm:text-6xl">Adult officers</h2>
+              <p className="mt-6 max-w-md text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">Adult officers are the adults responsible for the organization.</p>
             </div>
             <ul className="grid gap-4 sm:grid-cols-2" data-testid="text-adult-officer">
               <li className="rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--secondary))] p-7 shadow-[6px_6px_0_hsl(var(--foreground))]">
-                <img src={somayahPhoto} alt="Somayah E." width={682} height={632} className="mb-4 h-32 w-auto object-contain" />
+                <img src={somayahPhoto} alt="Somayah E." width={495} height={495} className="mb-4 h-32 w-32 object-contain" />
                 <p className="font-display text-3xl font-bold tracking-[-.05em]">Somayah E.</p>
                 <a href="https://www.linkedin.com/in/somayah-elsamra-mpa-9877201b7/" target="_blank" rel="noreferrer" className="mt-4 inline-block font-semibold underline decoration-[hsl(var(--foreground))] underline-offset-4" data-testid="link-somayah-linkedin">LinkedIn</a>
               </li>
