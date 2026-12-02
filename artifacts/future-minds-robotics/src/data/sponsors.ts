@@ -1,6 +1,6 @@
 import bioennoLogo from '../assets/sponsors/bioenno-power.png';
 
-export type CompetitionId = 'moon-base' | 'arc' | 'fll';
+export type CompetitionId = 'moon-base' | 'fll';
 
 export type Sponsor = {
   name: string;
@@ -15,7 +15,6 @@ export type Sponsor = {
 export const sponsorSections: { id: CompetitionId; title: string }[] = [
   { id: 'fll', title: 'FIRST LEGO League' },
   { id: 'moon-base', title: 'Moon Base' },
-  { id: 'arc', title: 'ARC' },
 ];
 
 /**

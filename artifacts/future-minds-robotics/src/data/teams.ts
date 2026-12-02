@@ -81,30 +81,6 @@ export const teams: TeamPageData[] = [
     ],
     photoSlot: 'Notes, a sketch, or a build for the power topic',
   },
-  {
-    href: '/arc',
-    navLabel: 'ARC',
-    menuLabel: 'American Rocketry Challenge',
-    navTitle: 'American Rocketry Challenge 2027, Monroe Township, New Jersey',
-    testId: 'arc',
-    season: '2027',
-    title: 'American Rocketry Challenge',
-    summary:
-      '2027 season. A Monroe Township, New Jersey team of five students, led by Hassan Zaanoun.',
-    overview:
-      'We participate in the American Rocketry Challenge, also called TARC, for the 2027 season. The team is five students from Monroe Township, New Jersey, led by Hassan Zaanoun.',
-    goal: 'Compete in the 2027 American Rocketry Challenge as a five-student team led by Hassan Zaanoun.',
-    status: 'Season in progress.',
-    externalHref: 'https://www.rocketrychallenge.org/',
-    externalLabel: 'American Rocketry Challenge site',
-    facts: [
-      { label: 'Season', value: '2027' },
-      { label: 'Team', value: '5 students' },
-      { label: 'Place', value: 'Monroe Township, New Jersey' },
-      { label: 'Lead', value: 'Hassan Zaanoun' },
-    ],
-    photoSlot: 'The rocket, or the team with it',
-  },
 ];
 
 export type NavItem = {

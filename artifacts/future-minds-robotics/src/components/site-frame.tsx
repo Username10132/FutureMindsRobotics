@@ -12,7 +12,6 @@ const tabs = [
   { href: '/', label: 'Home', testId: 'home' },
   { href: '/first-lego-league', label: 'LEGO League', testId: 'fll' },
   { href: '/moon-base', label: 'Moon Base', testId: 'moon' },
-  { href: '/arc', label: 'ARC', testId: 'arc' },
   { href: '/sponsors', label: 'Sponsors', testId: 'sponsors' },
 ] as const;
 

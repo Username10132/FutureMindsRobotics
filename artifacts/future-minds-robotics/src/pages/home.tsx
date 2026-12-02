@@ -1,6 +1,5 @@
 import { ArrowUpRight, HeartHandshake, MessageCircle, MoveRight, Sparkles } from 'lucide-react';
 import { Link } from 'wouter';
-import arcLogo from '@/assets/programs/american-rocketry-challenge.png';
 import fllLogo from '@/assets/programs/first-lego-league-challenge.png';
 import moonLogo from '@/assets/programs/moon-base-challenge.png';
 import hackClubLogo from '@/assets/hack-club-logo.svg';
@@ -14,7 +13,6 @@ import { useDocumentTitle } from '@/hooks/use-document-title';
 const programs = [
   { href: '/first-lego-league', competitionUrl: 'https://www.firstlegoleague.org/', kicker: 'Team 62281 · since 2023', title: 'FIRST LEGO League', text: 'Team 62281, since 2023. High school mentors and grades 4–8 build a LEGO robot and take it to competition.', testId: 'fll', logo: fllLogo, alt: 'FIRST LEGO League Challenge logo', short: 'FLL' },
   { href: '/moon-base', competitionUrl: 'https://moonbasechallenge.org/', kicker: '2026–27 · High School', title: 'Moon Base', text: 'The NASA Moon Base Challenge asks high school teams to solve one of six problems for a base on the Moon. This team is in the 2026–27 High School Division.', testId: 'moon', logo: moonLogo, alt: 'NASA Moon Base Challenge logo', short: 'Moon Base' },
-  { href: '/arc', competitionUrl: 'https://www.rocketcontest.org/', kicker: '2027 · Monroe Township', title: 'American Rocketry Challenge', text: 'Students design, build, and fly a model rocket to a target altitude and flight time.', testId: 'arc', logo: arcLogo, alt: 'American Rocketry Challenge logo', short: 'ARC' },
 ];
 
 export default function Home() {
@@ -30,7 +28,7 @@ export default function Home() {
             <div className="max-w-2xl">
               <p className="mb-7 font-mono-custom text-[10px] font-medium tracking-[.14em]">{placeLine.toUpperCase()} · STUDENT STEM NONPROFIT</p>
               <h1 id="hero-title" className="font-display text-balance text-[clamp(3.7rem,8vw,7.2rem)] font-bold leading-[.86] tracking-[-.08em]">FutureMinds<br /><span className="text-[hsl(var(--primary))]">Robotics.</span></h1>
-              <p className="mt-8 max-w-lg text-lg leading-relaxed sm:text-xl">Students in {placeLine} build, compete, and lead. Three teams share one workshop.</p>
+              <p className="mt-8 max-w-lg text-lg leading-relaxed sm:text-xl">Students in {placeLine} build, compete, and lead. Two teams share one workshop.</p>
               <p className="mt-5 max-w-xl text-base leading-relaxed" data-testid="text-fiscal-hero">{heroFiscalLine}</p>
               <div className="mt-9 flex flex-wrap gap-4">
                 <a href="#programs" className="group inline-flex items-center gap-3 rounded-full bg-[hsl(var(--foreground))] px-5 py-3.5 font-semibold text-[hsl(var(--card))] shadow-[4px_4px_0_hsl(var(--primary))] transition-transform hover:-translate-y-1">See the teams <MoveRight size={18} className="transition-transform group-hover:translate-x-1" /></a>
@@ -46,14 +44,14 @@ export default function Home() {
                   <span className="font-display text-lg font-bold tracking-[-.04em]">{program.short}</span>
                 </Link>
               ))}
-              <p className="pointer-events-none absolute bottom-[8%] right-[4%] font-mono-custom text-[10px] tracking-[.12em] text-[hsl(var(--foreground)/.58)]">THREE TEAMS / ONE WORKSHOP</p>
+              <p className="pointer-events-none absolute bottom-[8%] right-[4%] font-mono-custom text-[10px] tracking-[.12em] text-[hsl(var(--foreground)/.58)]">TWO TEAMS / ONE WORKSHOP</p>
             </div>
           </div>
           <div className="mt-10 overflow-hidden border-y-2 border-[hsl(var(--foreground)/.15)] py-4">
             <div className="flex w-max animate-[marquee_28s_linear_infinite]">
               {[0, 1].map((copy) => (
                 <p key={copy} className="flex min-w-[100vw] shrink-0 items-center justify-around gap-8 px-4 font-mono-custom text-[10px] tracking-[.16em]">
-                  <span>LEGO LEAGUE</span><span aria-hidden="true">✦</span><span>MOON BASE</span><span aria-hidden="true">✦</span><span>ROCKETRY</span><span aria-hidden="true">✦</span>
+                  <span>LEGO LEAGUE</span><span aria-hidden="true">✦</span><span>MOON BASE</span><span aria-hidden="true">✦</span>
                 </p>
               ))}
             </div>
@@ -79,8 +77,8 @@ export default function Home() {
         <section id="programs" className="bg-[hsl(var(--foreground))] py-24 text-[hsl(var(--card))] sm:py-32" aria-labelledby="programs-title">
           <div className="section-wrap">
             <p className="eyebrow mb-5 text-[hsl(var(--secondary))]">02 / The teams</p>
-            <h2 id="programs-title" className="font-display max-w-3xl text-balance text-4xl font-bold leading-[.98] tracking-[-.05em] sm:text-6xl">Three teams. <span className="text-[hsl(var(--secondary))]">One organization.</span></h2>
-            <div className="mt-12 grid items-stretch gap-4 lg:grid-cols-3">
+            <h2 id="programs-title" className="font-display max-w-3xl text-balance text-4xl font-bold leading-[.98] tracking-[-.05em] sm:text-6xl">Two teams. <span className="text-[hsl(var(--secondary))]">One organization.</span></h2>
+            <div className="mt-12 grid items-stretch gap-4 lg:grid-cols-2">
               {programs.map((program) => (
                 <article key={program.href} className="flex h-full flex-col rounded-[1.7rem] border border-[hsl(var(--card)/.2)] bg-[hsl(var(--card)/.07)] p-7" data-testid={`card-home-${program.testId}`}>
                   <p className="font-mono-custom text-[10px] tracking-[.14em] text-[hsl(var(--secondary))]">{program.kicker}</p>
