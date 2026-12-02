@@ -1,4 +1,3 @@
-import { ArcRocket } from '@/components/arc-rocket';
 import { SponsorshipDocument } from '@/components/help-sponsor';
 import { SiteFrame } from '@/components/site-frame';
 import { placeLine } from '@/data/org';
@@ -10,16 +9,13 @@ export default function ArcPage() {
     <SiteFrame>
       <main>
         <section className="noisy relative overflow-hidden bg-[hsl(var(--secondary))] pb-20 pt-32 sm:pt-40">
-          <div className="section-wrap grid items-center gap-12 lg:grid-cols-[.9fr_1.1fr]">
-            <div>
-              <p className="font-mono-custom text-[10px] tracking-[.14em]">2027 · {placeLine.toUpperCase()}</p>
-              <h1 className="font-display mt-4 text-balance text-[clamp(3.2rem,7vw,5.6rem)] font-bold leading-[.9] tracking-[-.06em]">Five students.<br /><span className="text-[hsl(var(--primary))]">One rocket.</span></h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed">American Rocketry Challenge, also called TARC, 2027. Five students from {placeLine}, led by Hassan Zaanoun. Move, and the rocket pitches after you.</p>
-              <p className="mt-5">
-                <a href="https://www.rocketrychallenge.org/" target="_blank" rel="noreferrer" className="font-semibold underline decoration-[hsl(var(--foreground))] underline-offset-4" data-testid="link-official-arc">American Rocketry Challenge site</a>
-              </p>
-            </div>
-            <ArcRocket />
+          <div className="section-wrap">
+            <p className="font-mono-custom text-[10px] tracking-[.14em]">2027 · {placeLine.toUpperCase()}</p>
+            <h1 className="font-display mt-4 text-balance text-[clamp(3.2rem,7vw,5.6rem)] font-bold leading-[.9] tracking-[-.06em]">Five students.<br /><span className="text-[hsl(var(--primary))]">One rocket.</span></h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed">American Rocketry Challenge, also called TARC, 2027. Five students from {placeLine}, led by Hassan Zaanoun.</p>
+            <p className="mt-5">
+              <a href="https://www.rocketrychallenge.org/" target="_blank" rel="noreferrer" className="font-semibold underline decoration-[hsl(var(--foreground))] underline-offset-4" data-testid="link-official-arc">American Rocketry Challenge site</a>
+            </p>
           </div>
         </section>
         <section className="paper-grid py-20 sm:py-28">
