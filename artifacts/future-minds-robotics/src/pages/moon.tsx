@@ -1,4 +1,6 @@
+import { SponsorshipDocument } from '@/components/help-sponsor';
 import { MoonPower } from '@/components/moon-power';
+import { SponsorList } from '@/components/sponsor-list';
 import { SiteFrame } from '@/components/site-frame';
 import { useDocumentTitle } from '@/hooks/use-document-title';
 
@@ -43,6 +45,11 @@ export default function MoonPage() {
               ))}
             </ol>
             <p className="mt-8 font-mono-custom text-[10px] tracking-[.14em]" data-testid="text-status-moon-base">SEASON IN PROGRESS</p>
+            <div className="mt-16">
+              <h2 className="font-display text-4xl font-bold tracking-[-.05em]">Sponsors</h2>
+              <SponsorList />
+            </div>
+            <SponsorshipDocument />
           </div>
         </section>
       </main>

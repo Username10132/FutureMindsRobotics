@@ -32,11 +32,11 @@ export default function AboutPage() {
               <p className="mt-6 font-display text-3xl font-bold tracking-[-.04em]">Hassan Zaanoun</p>
               <p className="mt-2 text-sm opacity-80">Student Founder and Captain. Monroe Township High School. Co-founder: Rayan Singer.</p>
             </article>
+            <h2 className="font-display text-4xl font-bold tracking-[-.05em] lg:col-span-2">Adult officers</h2>
             <ul className="grid gap-4 sm:grid-cols-2 lg:col-span-2" data-testid="text-adult-officer">
               {adultOfficers.map((officer) => (
                 <li key={officer.name} className="rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--secondary))] p-6 shadow-[6px_6px_0_hsl(var(--foreground))]">
-                  <p className="font-mono-custom text-[10px] tracking-[.14em]">ADULT OFFICER</p>
-                  <p className="mt-4 font-display text-3xl font-bold">{officer.name}</p>
+                  <p className="font-display text-3xl font-bold">{officer.name}</p>
                 </li>
               ))}
             </ul>

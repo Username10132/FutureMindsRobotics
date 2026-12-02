@@ -2,6 +2,8 @@ export const donateUrl = 'https://hcb.hackclub.com/donations/start/futureminds-r
 
 export const fiscalSponsorshipUrl = 'https://hackclub.com/fiscal-sponsorship/';
 
+export const sponsorshipDocumentUrl = 'https://drive.google.com/file/d/1JH06jRoQZ1-QV2xn2kgqgk-dA3InNgjV/view';
+
 export const hcbOrgUrl = 'https://hcb.hackclub.com/futureminds-robotics';
 
 export const mission =

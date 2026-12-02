@@ -1,9 +1,11 @@
-import { createContext, type ReactNode, useContext, useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { Link, useLocation } from 'wouter';
 import logoImage from '@assets/future-minds-robotics-logo-clean.png';
-import { ContactModal, type ModalKind } from '@/components/contact-modal';
-import { adultOfficers, contactEmail, donateUrl, heroFiscalLine, placeLine } from '@/data/org';
+import { useContact } from '@/components/contact-context';
+import { adultOfficers, contactEmail, donateUrl, heroFiscalLine, placeLine, sponsorshipDocumentUrl } from '@/data/org';
+
+export { useContact } from '@/components/contact-context';
 
 const tabs = [
   { href: '/', label: 'Home', testId: 'home' },
@@ -12,12 +14,6 @@ const tabs = [
   { href: '/arc', label: 'ARC', testId: 'arc' },
   { href: '/sponsors', label: 'Sponsors', testId: 'sponsors' },
 ] as const;
-
-const ContactContext = createContext<(kind: ModalKind) => void>(() => undefined);
-
-export function useContact() {
-  return useContext(ContactContext);
-}
 
 function isCurrent(location: string, href: string) {
   return href === '/' ? location === '/' : location === href;
@@ -37,17 +33,12 @@ function Logo() {
 
 export function SiteFrame({ children }: { children: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [modal, setModal] = useState<ModalKind | null>(null);
   const [location] = useLocation();
-  const openContact = (kind: ModalKind) => {
-    setModal(kind);
-    setMenuOpen(false);
-  };
+  const openContact = useContact();
 
   return (
-    <ContactContext.Provider value={openContact}>
       <div className="site-shell relative min-h-[100dvh] bg-[hsl(var(--background))]" id="top">
-        <header className="absolute left-0 right-0 top-0 z-40">
+        <header className="fixed inset-x-0 top-0 z-40 border-b-2 border-[hsl(var(--foreground)/.12)] bg-[hsl(var(--secondary))]">
           <nav className="section-wrap flex h-20 items-center justify-between gap-4" aria-label="Main navigation">
             <Logo />
             <div className="hidden items-center gap-6 text-sm font-semibold lg:flex">
@@ -69,7 +60,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
                   </Link>
                 ))}
                 <a href={donateUrl} target="_blank" rel="noreferrer" className="rounded-xl px-4 py-3 font-semibold hover:bg-[hsl(var(--muted))]" data-testid="link-mobile-donate">Donate</a>
-                <button type="button" onClick={() => openContact('contact')} className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-[hsl(var(--primary))] px-4 py-3 font-semibold text-[hsl(var(--primary-foreground))]" data-testid="button-mobile-contact">Contact <ArrowUpRight size={15} /></button>
+                <button type="button" onClick={() => { setMenuOpen(false); openContact('contact'); }} className="mt-2 flex items-center justify-center gap-2 rounded-xl bg-[hsl(var(--primary))] px-4 py-3 font-semibold text-[hsl(var(--primary-foreground))]" data-testid="button-mobile-contact">Contact <ArrowUpRight size={15} /></button>
               </div>
             </div>
           )}
@@ -91,13 +82,14 @@ export function SiteFrame({ children }: { children: ReactNode }) {
               <a href={donateUrl} target="_blank" rel="noreferrer" className="hover:text-[hsl(var(--secondary))]" data-testid="link-footer-donate">Donate</a>
             </div>
           </div>
-          <div className="section-wrap mt-10 flex flex-col justify-between gap-2 border-t border-[hsl(var(--card)/.15)] pt-5 font-mono-custom text-[9px] tracking-[.12em] text-[hsl(var(--card)/.4)] sm:flex-row">
-            <span>© 2026 FUTURE MINDS ROBOTICS</span>
+          <div className="section-wrap mt-10 flex flex-col justify-between gap-3 border-t border-[hsl(var(--card)/.15)] pt-5 font-mono-custom text-[9px] tracking-[.12em] text-[hsl(var(--card)/.4)] sm:flex-row sm:items-center">
+            <span className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <span>© 2026 FUTURE MINDS ROBOTICS</span>
+              <a href={sponsorshipDocumentUrl} target="_blank" rel="noreferrer" className="underline decoration-[hsl(var(--secondary))] underline-offset-4 hover:text-[hsl(var(--secondary))]" data-testid="link-footer-fiscal-document">Fiscal sponsorship document</a>
+            </span>
             <span>MONROE TOWNSHIP, NEW JERSEY</span>
           </div>
         </footer>
-        {modal && <ContactModal kind={modal} onClose={() => setModal(null)} />}
       </div>
-    </ContactContext.Provider>
   );
 }

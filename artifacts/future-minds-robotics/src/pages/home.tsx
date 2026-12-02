@@ -1,14 +1,17 @@
 import { ArrowUpRight, MoveRight } from 'lucide-react';
 import { Link } from 'wouter';
+import arcLogo from '@/assets/programs/american-rocketry-challenge.png';
+import fllLogo from '@/assets/programs/first-lego-league-challenge.png';
+import moonLogo from '@/assets/programs/moon-base-challenge.png';
 import { SponsorList } from '@/components/sponsor-list';
 import { SiteFrame, useContact } from '@/components/site-frame';
 import { adultOfficers, fiscalSponsorshipUrl, hcbOrgUrl, heroFiscalLine, legalStatus, placeLine } from '@/data/org';
 import { useDocumentTitle } from '@/hooks/use-document-title';
 
 const programs = [
-  { href: '/first-lego-league', kicker: 'Team 62281 · since 2023', title: 'FIRST LEGO League', text: 'High school mentors and grades 4–8. A season of building, explaining, and trying the run again.', testId: 'fll', shift: '' },
-  { href: '/moon-base', kicker: '2026–27 · High School', title: 'Moon Base', text: 'Power Generation and Storage, the first of the six NASA topics. The array follows the sun.', testId: 'moon', shift: 'lg:mt-10' },
-  { href: '/arc', kicker: '2027 · Monroe Township', title: 'American Rocketry Challenge', text: 'Five students from Monroe Township.', testId: 'arc', shift: 'lg:mt-20' },
+  { href: '/first-lego-league', kicker: 'Team 62281 · since 2023', title: 'FIRST LEGO League', text: 'High school mentors and grades 4–8. A season of building, explaining, and trying the run again.', testId: 'fll', shift: '', logo: fllLogo, alt: 'FIRST LEGO League Challenge logo', short: 'FLL' },
+  { href: '/moon-base', kicker: '2026–27 · High School', title: 'Moon Base', text: 'Power Generation and Storage, the first of the six NASA topics. The array follows the sun.', testId: 'moon', shift: 'lg:mt-10', logo: moonLogo, alt: 'NASA Moon Base Challenge logo', short: 'Moon Base' },
+  { href: '/arc', kicker: '2027 · Monroe Township', title: 'American Rocketry Challenge', text: 'Five students from Monroe Township.', testId: 'arc', shift: 'lg:mt-20', logo: arcLogo, alt: 'American Rocketry Challenge logo', short: 'ARC' },
 ];
 
 export default function Home() {
@@ -18,8 +21,8 @@ export default function Home() {
     <SiteFrame>
       <main>
         <section className="noisy relative overflow-hidden bg-[hsl(var(--secondary))] pb-16 pt-32 sm:pb-20 sm:pt-40" aria-labelledby="hero-title">
-          <div className="absolute -right-40 top-0 h-[600px] w-[600px] rounded-full border border-[hsl(var(--foreground)/.12)]" />
-          <div className="absolute -right-20 top-20 h-[450px] w-[450px] rounded-full border border-[hsl(var(--foreground)/.12)]" />
+          <div className="pointer-events-none absolute -right-40 top-0 h-[600px] w-[600px] rounded-full border border-[hsl(var(--foreground)/.12)]" />
+          <div className="pointer-events-none absolute -right-20 top-20 h-[450px] w-[450px] rounded-full border border-[hsl(var(--foreground)/.12)]" />
           <div className="section-wrap relative grid items-center gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-4">
             <div className="max-w-2xl">
               <p className="mb-7 font-mono-custom text-[10px] font-medium tracking-[.14em]">{placeLine.toUpperCase()} · STUDENT STEM NONPROFIT</p>
@@ -28,27 +31,28 @@ export default function Home() {
               <p className="mt-5 max-w-xl text-base leading-relaxed" data-testid="text-fiscal-hero">{heroFiscalLine}</p>
               <div className="mt-9 flex flex-wrap gap-4">
                 <a href="#programs" className="group inline-flex items-center gap-3 rounded-full bg-[hsl(var(--foreground))] px-5 py-3.5 font-semibold text-[hsl(var(--card))] shadow-[4px_4px_0_hsl(var(--primary))] transition-transform hover:-translate-y-1">See the teams <MoveRight size={18} className="transition-transform group-hover:translate-x-1" /></a>
-                <button type="button" onClick={() => openContact('contact')} className="inline-flex items-center gap-2 rounded-full border-2 border-[hsl(var(--foreground))] px-5 py-3 font-semibold transition-colors hover:bg-[hsl(var(--foreground)/.08)]">Contact the team <ArrowUpRight size={17} /></button>
+                <button type="button" onClick={() => openContact('contact')} className="inline-flex items-center gap-2 rounded-full border-2 border-[hsl(var(--foreground))] px-5 py-3 font-semibold transition-colors hover:bg-[hsl(var(--foreground)/.08)]" data-testid="button-home-contact">Contact the team <ArrowUpRight size={17} /></button>
               </div>
             </div>
-            <div className="relative mx-auto aspect-square w-full max-w-[520px]" aria-hidden="true">
-              <div className="hero-orbit absolute inset-[8%] rounded-full border border-dashed border-[hsl(var(--primary)/.4)]" />
-              <div className="hero-orbit absolute inset-[20%] rounded-full border border-[hsl(var(--foreground)/.18)]" style={{ animationDelay: '-6s' }} />
-              <div className="float-slow absolute left-[10%] top-[22%] flex h-28 w-28 items-center justify-center rounded-[1.4rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--accent))] shadow-[6px_6px_0_hsl(var(--foreground))]">
-                <span className="font-display text-2xl font-bold tracking-[-.05em]">FLL</span>
-              </div>
-              <div className="float-slower absolute right-[8%] top-[14%] flex h-32 w-32 items-center justify-center rounded-full border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] shadow-[6px_6px_0_hsl(var(--foreground))]">
-                <span className="font-display text-center text-xl font-bold leading-none tracking-[-.04em]">Moon<br />base</span>
-              </div>
-              <div className="float-slow absolute bottom-[16%] left-[28%] flex h-24 w-40 items-center justify-center rounded-[1.4rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--card))] shadow-[6px_6px_0_hsl(var(--foreground))]">
-                <span className="font-display text-2xl font-bold tracking-[-.05em]">ARC</span>
-              </div>
-              <p className="absolute bottom-[8%] right-[4%] font-mono-custom text-[10px] tracking-[.12em] text-[hsl(var(--foreground)/.58)]">THREE TEAMS / ONE WORKSHOP</p>
+            <div className="relative mx-auto aspect-square w-full max-w-[520px]">
+              <div className="pointer-events-none hero-orbit absolute inset-[8%] rounded-full border border-dashed border-[hsl(var(--primary)/.4)]" aria-hidden="true" />
+              <div className="pointer-events-none hero-orbit absolute inset-[20%] rounded-full border border-[hsl(var(--foreground)/.18)]" style={{ animationDelay: '-6s' }} aria-hidden="true" />
+              {programs.map((program) => (
+                <Link key={program.href} href={program.href} className={`absolute flex items-center gap-2 rounded-[1.2rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--card))] px-3 py-2 shadow-[5px_5px_0_hsl(var(--foreground))] ${program.testId === 'fll' ? 'float-slow left-[2%] top-[18%]' : program.testId === 'moon' ? 'float-slower right-[0%] top-[8%]' : 'float-slow bottom-[18%] left-[18%]'}`} data-testid={`link-mark-${program.testId}`}>
+                  <img src={program.logo} alt={program.alt} className="h-10 w-auto max-w-[92px] object-contain" />
+                  <span className="font-display text-lg font-bold tracking-[-.04em]">{program.short}</span>
+                </Link>
+              ))}
+              <p className="pointer-events-none absolute bottom-[8%] right-[4%] font-mono-custom text-[10px] tracking-[.12em] text-[hsl(var(--foreground)/.58)]">THREE TEAMS / ONE WORKSHOP</p>
             </div>
           </div>
           <div className="mt-10 overflow-hidden border-y-2 border-[hsl(var(--foreground)/.15)] py-4">
-            <div className="flex w-max animate-[marquee_28s_linear_infinite] gap-10 font-mono-custom text-[10px] tracking-[.16em]">
-              <span>LEGO LEAGUE</span><span>✦</span><span>MOON BASE</span><span>✦</span><span>ROCKETRY</span><span>✦</span><span>LEGO LEAGUE</span><span>✦</span><span>MOON BASE</span><span>✦</span><span>ROCKETRY</span><span>✦</span>
+            <div className="flex w-max animate-[marquee_28s_linear_infinite]">
+              {[0, 1].map((copy) => (
+                <p key={copy} className="flex min-w-[100vw] shrink-0 items-center justify-around gap-8 px-4 font-mono-custom text-[10px] tracking-[.16em]">
+                  <span>LEGO LEAGUE</span><span aria-hidden="true">✦</span><span>MOON BASE</span><span aria-hidden="true">✦</span><span>ROCKETRY</span><span aria-hidden="true">✦</span>
+                </p>
+              ))}
             </div>
           </div>
         </section>
@@ -90,7 +94,10 @@ export default function Home() {
               {programs.map((program) => (
                 <Link key={program.href} href={program.href} className={`group flex flex-col rounded-[1.7rem] border border-[hsl(var(--card)/.2)] bg-[hsl(var(--card)/.07)] p-7 transition-transform hover:-translate-y-2 ${program.shift}`} data-testid={`link-home-${program.testId}`}>
                   <p className="font-mono-custom text-[10px] tracking-[.14em] text-[hsl(var(--secondary))]">{program.kicker}</p>
-                  <h3 className="mt-16 font-display text-3xl font-bold tracking-[-.04em]">{program.title}</h3>
+                  <span className="mt-8 inline-flex items-center gap-3">
+                    <img src={program.logo} alt={program.alt} className="h-12 w-auto max-w-[120px] rounded-md bg-[hsl(var(--card))] object-contain p-1" />
+                    <h3 className="font-display text-3xl font-bold tracking-[-.04em]">{program.title}</h3>
+                  </span>
                   <p className="mt-3 max-w-md leading-relaxed text-[hsl(var(--card)/.7)]">{program.text}</p>
                   <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[hsl(var(--secondary))]">See the team <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></span>
                 </Link>
@@ -103,14 +110,13 @@ export default function Home() {
           <div className="section-wrap grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
             <div>
               <p className="eyebrow mb-5 text-[hsl(var(--primary))]">03 / Adults</p>
-              <h2 id="officers-title" className="font-display text-4xl font-bold leading-[.98] tracking-[-.05em] sm:text-6xl">The adults who <span className="text-[hsl(var(--primary))]">back the students.</span></h2>
+              <h2 id="officers-title" className="font-display text-4xl font-bold leading-[.98] tracking-[-.05em] sm:text-6xl">Adult officers</h2>
               <p className="mt-6 max-w-md text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">Open to students in grades 6–12. Participation is free or low-cost, funded by sponsors and donations.</p>
             </div>
             <ul className="grid gap-4 sm:grid-cols-2" data-testid="text-adult-officer">
               {adultOfficers.map((officer, index) => (
                 <li key={officer.name} className={`rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] p-7 shadow-[6px_6px_0_hsl(var(--foreground))] ${index === 0 ? 'bg-[hsl(var(--secondary))]' : 'bg-[hsl(var(--card))]'}`}>
-                  <p className="font-mono-custom text-[10px] tracking-[.14em]">ADULT OFFICER</p>
-                  <p className="mt-10 font-display text-3xl font-bold tracking-[-.05em]">{officer.name}</p>
+                  <p className="font-display text-3xl font-bold tracking-[-.05em]">{officer.name}</p>
                 </li>
               ))}
             </ul>
