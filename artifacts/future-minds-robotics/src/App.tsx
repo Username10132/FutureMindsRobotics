@@ -5,7 +5,6 @@ import { ErrorBoundary } from '@/components/error-boundary';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import AboutPage from '@/pages/about';
-import ArcPage from '@/pages/arc';
 import ContactPage from '@/pages/contact';
 import FllPage from '@/pages/fll';
 import Home from '@/pages/home';
@@ -40,7 +39,6 @@ function Router() {
         <Route path="/" component={Home} />
         <Route path="/first-lego-league" component={FllPage} />
         <Route path="/moon-base" component={MoonPage} />
-        <Route path="/arc" component={ArcPage} />
         <Route path="/sponsors" component={SponsorsPage} />
         <Route path="/about" component={AboutPage} />
         <Route path="/contact" component={ContactPage} />

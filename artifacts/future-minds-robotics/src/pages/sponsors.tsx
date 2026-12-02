@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
-import arcLogo from '@/assets/programs/american-rocketry-challenge.png';
 import fllLogo from '@/assets/programs/first-lego-league-challenge.png';
 import moonLogo from '@/assets/programs/moon-base-challenge.png';
 import bioennoInk from '@/assets/sponsors/bioenno-power-ink.png';
@@ -11,7 +10,6 @@ import { useDocumentTitle } from '@/hooks/use-document-title';
 const sectionMarks: Record<CompetitionId, { index: string; logo: string; alt: string; tone: string; wash: string }> = {
   fll: { index: '01', logo: fllLogo, alt: 'FIRST LEGO League Challenge logo', tone: 'bg-[hsl(var(--accent))]', wash: 'text-[hsl(var(--foreground)/.1)]' },
   'moon-base': { index: '02', logo: moonLogo, alt: 'NASA Moon Base Challenge logo', tone: 'bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]', wash: 'text-[hsl(var(--primary-foreground)/.14)]' },
-  arc: { index: '03', logo: arcLogo, alt: 'American Rocketry Challenge logo', tone: 'bg-[hsl(var(--secondary))]', wash: 'text-[hsl(var(--foreground)/.1)]' },
 };
 
 const bioennoFall = [
@@ -101,7 +99,7 @@ export default function SponsorsPage() {
               {sponsorSections.map((section) => {
                 const mark = sectionMarks[section.id];
                 const listed = sponsors.filter((sponsor) => sponsor.competition === section.id);
-                const openToFirst = section.id === 'fll' || section.id === 'arc';
+                const openToFirst = section.id === 'fll';
                 return (
                   <article key={section.id} className={`relative min-h-[300px] overflow-hidden rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] p-8 shadow-[8px_8px_0_hsl(var(--foreground))] sm:min-h-[360px] sm:p-14 ${mark.tone}`} data-testid={`section-sponsors-${section.id}`}>
                     <p aria-hidden="true" className={`pointer-events-none absolute -right-2 -top-10 font-display text-[9rem] font-bold leading-none tracking-[-.08em] sm:text-[12rem] ${mark.wash}`}>{mark.index}</p>
