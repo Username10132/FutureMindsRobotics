@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
 import arcLogo from '@/assets/programs/american-rocketry-challenge.png';
 import fllLogo from '@/assets/programs/first-lego-league-challenge.png';
 import moonLogo from '@/assets/programs/moon-base-challenge.png';
@@ -32,9 +33,9 @@ function sponsorTestId(name: string) {
 }
 
 function BioennoField({ logo }: { logo: string }) {
-  return (
-    <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-transparent [container-type:size]" aria-hidden="true" data-testid="overlay-bioenno">
-      <style>{'@keyframes bioenno-fall{from{transform:translateY(-12rem)}to{transform:translateY(100cqh)}}'}</style>
+  return createPortal(
+    <div className="pointer-events-none fixed inset-0 z-[60] overflow-hidden bg-transparent" aria-hidden="true" data-testid="overlay-bioenno">
+      <style>{'@keyframes bioenno-fall{from{transform:translateY(-12rem)}to{transform:translateY(calc(100vh + 12rem))}}'}</style>
       {bioennoFall.map((piece) => (
         <img
           key={`${piece.left}-${piece.delay}`}
@@ -48,7 +49,8 @@ function BioennoField({ logo }: { logo: string }) {
           }}
         />
       ))}
-    </div>
+    </div>,
+    document.body,
   );
 }
 
@@ -61,13 +63,13 @@ function SponsorMark({ sponsor, onLogoEnter, onLogoLeave }: { sponsor: Sponsor; 
       rel="noreferrer"
       data-testid={sponsorTestId(sponsor.name)}
       className={`flex min-w-[240px] flex-col items-start gap-4 rounded-[1.4rem] border-2 border-[hsl(var(--foreground))] px-6 py-6 shadow-[6px_6px_0_hsl(var(--foreground))] transition-transform hover:-translate-y-1 ${dark ? 'bg-[hsl(var(--foreground))]' : 'bg-[hsl(var(--card))]'}`}
+      onMouseEnter={onLogoEnter}
+      onMouseLeave={onLogoLeave}
     >
       <img
         src={sponsor.logoSrc}
         alt={sponsor.alt}
         className="h-14 w-auto max-w-[220px] object-contain object-left"
-        onMouseEnter={onLogoEnter}
-        onMouseLeave={onLogoLeave}
       />
       <span className={`text-sm font-semibold ${dark ? 'text-[hsl(var(--card))]' : 'text-[hsl(var(--foreground))]'}`}>{sponsor.name}</span>
     </a>
