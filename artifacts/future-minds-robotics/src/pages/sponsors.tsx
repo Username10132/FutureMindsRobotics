@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom';
 import arcLogo from '@/assets/programs/american-rocketry-challenge.png';
 import fllLogo from '@/assets/programs/first-lego-league-challenge.png';
 import moonLogo from '@/assets/programs/moon-base-challenge.png';
-import bioennoBatteries from '@/assets/sponsors/bioenno-batteries.png';
 import { SiteFrame, useContact } from '@/components/site-frame';
 import { sponsorSections, sponsors, type CompetitionId, type Sponsor } from '@/data/sponsors';
 import { useDocumentTitle } from '@/hooks/use-document-title';
@@ -13,6 +12,21 @@ const sectionMarks: Record<CompetitionId, { index: string; logo: string; alt: st
   'moon-base': { index: '02', logo: moonLogo, alt: 'NASA Moon Base Challenge logo', tone: 'bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]', wash: 'text-[hsl(var(--primary-foreground)/.14)]' },
   arc: { index: '03', logo: arcLogo, alt: 'American Rocketry Challenge logo', tone: 'bg-[hsl(var(--secondary))]', wash: 'text-[hsl(var(--foreground)/.1)]' },
 };
+
+const bioennoFall = [
+  { left: '1%', size: '11rem', delay: '-0.4s', duration: '6.2s' },
+  { left: '14%', size: '8rem', delay: '-3.1s', duration: '7.4s' },
+  { left: '27%', size: '13rem', delay: '-1.6s', duration: '8.1s' },
+  { left: '40%', size: '7.5rem', delay: '-5.2s', duration: '6.8s' },
+  { left: '52%', size: '12rem', delay: '-2.4s', duration: '7.8s' },
+  { left: '64%', size: '8.5rem', delay: '-4.4s', duration: '6.4s' },
+  { left: '76%', size: '11.5rem', delay: '-0.9s', duration: '8.6s' },
+  { left: '88%', size: '7rem', delay: '-3.8s', duration: '7.1s' },
+  { left: '8%', size: '9rem', delay: '-6.1s', duration: '9s' },
+  { left: '33%', size: '6.5rem', delay: '-2.8s', duration: '5.8s' },
+  { left: '58%', size: '10rem', delay: '-5.6s', duration: '8.4s' },
+  { left: '82%', size: '9.5rem', delay: '-1.2s', duration: '6.6s' },
+];
 
 function sponsorTestId(name: string) {
   return `link-sponsor-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
@@ -39,9 +53,21 @@ function SponsorMark({ sponsor }: { sponsor: Sponsor }) {
       />
       <span className={`text-sm font-semibold ${dark ? 'text-[hsl(var(--card))]' : 'text-[hsl(var(--foreground))]'}`}>{sponsor.name}</span>
       {showBrand ? createPortal(
-        <div className="pointer-events-none fixed inset-0 z-[60] flex flex-col items-center justify-center gap-8 bg-[#4f8432] px-6 py-10" aria-hidden="true" data-testid="overlay-bioenno">
-          <img src={sponsor.logoSrc} alt="" className="h-16 w-auto max-w-[80vw] sm:h-24" />
-          <img src={bioennoBatteries} alt="" className="max-h-[68vh] w-auto max-w-[min(920px,92vw)] object-contain" />
+        <div className="pointer-events-none fixed inset-0 z-[60] overflow-hidden bg-transparent" aria-hidden="true" data-testid="overlay-bioenno">
+          <style>{'@keyframes bioenno-fall{from{transform:translateY(-12rem)}to{transform:translateY(calc(100vh + 12rem))}}'}</style>
+          {bioennoFall.map((piece) => (
+            <img
+              key={`${piece.left}-${piece.delay}`}
+              src={sponsor.logoSrc}
+              alt=""
+              className="absolute top-0 h-auto max-w-none"
+              style={{
+                left: piece.left,
+                width: piece.size,
+                animation: `bioenno-fall ${piece.duration} linear ${piece.delay} infinite`,
+              }}
+            />
+          ))}
         </div>,
         document.body,
       ) : null}
