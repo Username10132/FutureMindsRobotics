@@ -104,10 +104,9 @@ export default function Home() {
               <h2 id="officers-title" className="font-display text-4xl font-bold leading-[.98] tracking-[-.05em] sm:text-6xl">Adult officers</h2>
             </div>
             <ul className="grid gap-4 sm:grid-cols-2" data-testid="text-adult-officer">
-              <li className="rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--secondary))] shadow-[6px_6px_0_hsl(var(--foreground))]">
-                <a href="https://www.linkedin.com/in/somayah-elsamra-mpa-9877201b7/" target="_blank" rel="noreferrer" className="block h-full p-7" data-testid="link-somayah-linkedin" aria-label="Somayah E. on LinkedIn">
-                  <p className="font-display text-3xl font-bold tracking-[-.05em]">Somayah E.</p>
-                </a>
+              <li className="rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--secondary))] p-7 shadow-[6px_6px_0_hsl(var(--foreground))]">
+                <p className="font-display text-3xl font-bold tracking-[-.05em]">Somayah E.</p>
+                <a href="https://www.linkedin.com/in/somayah-elsamra-mpa-9877201b7/" target="_blank" rel="noreferrer" className="mt-4 inline-block font-semibold underline decoration-[hsl(var(--foreground))] underline-offset-4" data-testid="link-somayah-linkedin">LinkedIn</a>
               </li>
               <li className="rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--card))] p-7 shadow-[6px_6px_0_hsl(var(--foreground))]">
                 <p className="font-display text-3xl font-bold tracking-[-.05em]">Ahmed Z.</p>
