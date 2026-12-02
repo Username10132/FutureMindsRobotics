@@ -77,7 +77,7 @@ export default function Home() {
         <section id="programs" className="bg-[hsl(var(--foreground))] py-24 text-[hsl(var(--card))] sm:py-32" aria-labelledby="programs-title">
           <div className="section-wrap">
             <p className="eyebrow mb-5 text-[hsl(var(--secondary))]">02 / The teams</p>
-            <h2 id="programs-title" className="font-display max-w-3xl text-balance text-4xl font-bold leading-[.98] tracking-[-.05em] sm:text-6xl">Three teams. <span className="text-[hsl(var(--secondary))]">One loud room.</span></h2>
+            <h2 id="programs-title" className="font-display max-w-3xl text-balance text-4xl font-bold leading-[.98] tracking-[-.05em] sm:text-6xl">Three teams. <span className="text-[hsl(var(--secondary))]">One organization.</span></h2>
             <div className="mt-12 grid items-stretch gap-4 lg:grid-cols-3">
               {programs.map((program) => (
                 <article key={program.href} className="flex h-full flex-col rounded-[1.7rem] border border-[hsl(var(--card)/.2)] bg-[hsl(var(--card)/.07)] p-7" data-testid={`card-home-${program.testId}`}>
