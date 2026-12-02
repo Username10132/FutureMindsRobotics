@@ -13,9 +13,9 @@ export type Sponsor = {
 };
 
 export const sponsorSections: { id: CompetitionId; title: string }[] = [
+  { id: 'fll', title: 'FIRST LEGO League' },
   { id: 'moon-base', title: 'Moon Base' },
   { id: 'arc', title: 'ARC' },
-  { id: 'fll', title: 'FIRST LEGO League' },
 ];
 
 /**

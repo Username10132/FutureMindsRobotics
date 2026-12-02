@@ -1,14 +1,14 @@
 import arcLogo from '@/assets/programs/american-rocketry-challenge.png';
 import fllLogo from '@/assets/programs/first-lego-league-challenge.png';
 import moonLogo from '@/assets/programs/moon-base-challenge.png';
-import { SiteFrame } from '@/components/site-frame';
+import { SiteFrame, useContact } from '@/components/site-frame';
 import { sponsorSections, sponsors, type CompetitionId, type Sponsor } from '@/data/sponsors';
 import { useDocumentTitle } from '@/hooks/use-document-title';
 
 const sectionMarks: Record<CompetitionId, { index: string; logo: string; alt: string; tone: string; wash: string }> = {
-  'moon-base': { index: '01', logo: moonLogo, alt: 'NASA Moon Base Challenge logo', tone: 'bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]', wash: 'text-[hsl(var(--primary-foreground)/.14)]' },
-  arc: { index: '02', logo: arcLogo, alt: 'American Rocketry Challenge logo', tone: 'bg-[hsl(var(--secondary))]', wash: 'text-[hsl(var(--foreground)/.1)]' },
-  fll: { index: '03', logo: fllLogo, alt: 'FIRST LEGO League Challenge logo', tone: 'bg-[hsl(var(--accent))]', wash: 'text-[hsl(var(--foreground)/.1)]' },
+  fll: { index: '01', logo: fllLogo, alt: 'FIRST LEGO League Challenge logo', tone: 'bg-[hsl(var(--accent))]', wash: 'text-[hsl(var(--foreground)/.1)]' },
+  'moon-base': { index: '02', logo: moonLogo, alt: 'NASA Moon Base Challenge logo', tone: 'bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))]', wash: 'text-[hsl(var(--primary-foreground)/.14)]' },
+  arc: { index: '03', logo: arcLogo, alt: 'American Rocketry Challenge logo', tone: 'bg-[hsl(var(--secondary))]', wash: 'text-[hsl(var(--foreground)/.1)]' },
 };
 
 function sponsorTestId(name: string) {
@@ -33,6 +33,7 @@ function SponsorMark({ sponsor }: { sponsor: Sponsor }) {
 
 export default function SponsorsPage() {
   useDocumentTitle('Sponsors · FutureMinds Robotics');
+  const openContact = useContact();
   return (
     <SiteFrame>
       <main>
@@ -47,19 +48,20 @@ export default function SponsorsPage() {
         <section className="paper-grid py-16 sm:py-24" aria-labelledby="sponsors-by-competition">
           <div className="section-wrap">
             <p id="sponsors-by-competition" className="eyebrow mb-8 text-[hsl(var(--primary))]">By competition</p>
-            <div className="grid gap-5">
+            <div className="grid gap-8">
               {sponsorSections.map((section) => {
                 const mark = sectionMarks[section.id];
                 const listed = sponsors.filter((sponsor) => sponsor.competition === section.id);
+                const openToFirst = section.id === 'fll' || section.id === 'arc';
                 return (
-                  <article key={section.id} className={`relative overflow-hidden rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] p-7 shadow-[8px_8px_0_hsl(var(--foreground))] sm:p-10 ${mark.tone}`} data-testid={`section-sponsors-${section.id}`}>
-                    <p aria-hidden="true" className={`pointer-events-none absolute -right-1 -top-8 font-display text-[7.5rem] font-bold leading-none tracking-[-.08em] sm:text-[9rem] ${mark.wash}`}>{mark.index}</p>
-                    <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+                  <article key={section.id} className={`relative min-h-[300px] overflow-hidden rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] p-8 shadow-[8px_8px_0_hsl(var(--foreground))] sm:min-h-[360px] sm:p-14 ${mark.tone}`} data-testid={`section-sponsors-${section.id}`}>
+                    <p aria-hidden="true" className={`pointer-events-none absolute -right-2 -top-10 font-display text-[9rem] font-bold leading-none tracking-[-.08em] sm:text-[12rem] ${mark.wash}`}>{mark.index}</p>
+                    <div className="relative flex h-full min-h-[236px] flex-col justify-center gap-10 sm:min-h-[248px] lg:flex-row lg:items-center lg:justify-between">
                       <div>
                         <p className="font-mono-custom text-[10px] tracking-[.16em]">{mark.index}</p>
-                        <div className="mt-5 flex items-center gap-4">
-                          <img src={mark.logo} alt={mark.alt} className="h-14 w-auto max-w-[120px] rounded-md bg-[hsl(var(--card))] object-contain p-1.5" />
-                          <h2 className="font-display text-4xl font-bold tracking-[-.05em] sm:text-5xl">{section.title}</h2>
+                        <div className="mt-6 flex items-center gap-5">
+                          <img src={mark.logo} alt={mark.alt} className="h-16 w-auto max-w-[140px] rounded-md bg-[hsl(var(--card))] object-contain p-2 sm:h-20" />
+                          <h2 className="font-display text-4xl font-bold tracking-[-.05em] sm:text-6xl">{section.title}</h2>
                         </div>
                       </div>
                       {listed.length > 0 ? (
@@ -70,6 +72,9 @@ export default function SponsorsPage() {
                             </li>
                           ))}
                         </ul>
+                      ) : null}
+                      {openToFirst ? (
+                        <button type="button" onClick={() => openContact('contact')} className="inline-flex w-fit shrink-0 items-center rounded-full border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--foreground))] px-6 py-4 text-lg font-semibold text-[hsl(var(--card))] shadow-[5px_5px_0_hsl(var(--primary))] transition-transform hover:-translate-y-1" data-testid={`button-first-sponsor-${section.id}`}>Want to be our first sponsor?</button>
                       ) : null}
                     </div>
                   </article>
