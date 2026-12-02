@@ -1,6 +1,9 @@
+import { useState } from 'react';
+import { createPortal } from 'react-dom';
 import arcLogo from '@/assets/programs/american-rocketry-challenge.png';
 import fllLogo from '@/assets/programs/first-lego-league-challenge.png';
 import moonLogo from '@/assets/programs/moon-base-challenge.png';
+import bioennoBatteries from '@/assets/sponsors/bioenno-batteries.png';
 import { SiteFrame, useContact } from '@/components/site-frame';
 import { sponsorSections, sponsors, type CompetitionId, type Sponsor } from '@/data/sponsors';
 import { useDocumentTitle } from '@/hooks/use-document-title';
@@ -17,6 +20,8 @@ function sponsorTestId(name: string) {
 
 function SponsorMark({ sponsor }: { sponsor: Sponsor }) {
   const dark = sponsor.surface === 'dark';
+  const isBioenno = sponsor.href === 'https://www.bioennopower.com';
+  const [showBrand, setShowBrand] = useState(false);
   return (
     <a
       href={sponsor.href}
@@ -25,8 +30,21 @@ function SponsorMark({ sponsor }: { sponsor: Sponsor }) {
       data-testid={sponsorTestId(sponsor.name)}
       className={`flex min-w-[240px] flex-col items-start gap-4 rounded-[1.4rem] border-2 border-[hsl(var(--foreground))] px-6 py-6 shadow-[6px_6px_0_hsl(var(--foreground))] transition-transform hover:-translate-y-1 ${dark ? 'bg-[hsl(var(--foreground))]' : 'bg-[hsl(var(--card))]'}`}
     >
-      <img src={sponsor.logoSrc} alt={sponsor.alt} className="h-14 w-auto max-w-[220px] object-contain object-left" />
+      <img
+        src={sponsor.logoSrc}
+        alt={sponsor.alt}
+        className="h-14 w-auto max-w-[220px] object-contain object-left"
+        onMouseEnter={() => { if (isBioenno) setShowBrand(true); }}
+        onMouseLeave={() => { if (isBioenno) setShowBrand(false); }}
+      />
       <span className={`text-sm font-semibold ${dark ? 'text-[hsl(var(--card))]' : 'text-[hsl(var(--foreground))]'}`}>{sponsor.name}</span>
+      {showBrand ? createPortal(
+        <div className="pointer-events-none fixed inset-0 z-[60] flex flex-col items-center justify-center gap-8 bg-[#4f8432] px-6 py-10" aria-hidden="true" data-testid="overlay-bioenno">
+          <img src={sponsor.logoSrc} alt="" className="h-16 w-auto max-w-[80vw] sm:h-24" />
+          <img src={bioennoBatteries} alt="" className="max-h-[68vh] w-auto max-w-[min(920px,92vw)] object-contain" />
+        </div>,
+        document.body,
+      ) : null}
     </a>
   );
 }
