@@ -5,7 +5,6 @@ import fllLogo from '@/assets/programs/first-lego-league-challenge.png';
 import moonLogo from '@/assets/programs/moon-base-challenge.png';
 import hackClubLogo from '@/assets/hack-club-logo.svg';
 import somayahPhoto from '@/assets/somayah.png';
-import { SponsorList } from '@/components/sponsor-list';
 import { SiteFrame, useContact } from '@/components/site-frame';
 import { heroFiscalLine, placeLine, sponsorshipDocumentUrl } from '@/data/org';
 import { useDocumentTitle } from '@/hooks/use-document-title';
@@ -118,14 +117,9 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="sponsors" className="bg-[hsl(var(--accent))] py-20 sm:py-28">
+        <section id="sponsors" className="bg-[hsl(var(--accent))] py-16 sm:py-20">
           <div className="section-wrap">
-            <p className="eyebrow mb-5">04 / Sponsors</p>
-            <h2 className="font-display text-4xl font-bold tracking-[-.05em] sm:text-6xl">Bioenno Power.</h2>
-            <div className="mt-10">
-              <SponsorList />
-            </div>
-            <Link href="/sponsors" className="mt-8 inline-flex items-center gap-2 font-semibold" data-testid="link-home-sponsors">Sponsors <ArrowUpRight size={16} /></Link>
+            <Link href="/sponsors" className="flex w-full items-center justify-center rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--foreground))] px-8 py-10 text-center font-display text-4xl font-bold tracking-[-.04em] text-[hsl(var(--card))] shadow-[6px_6px_0_hsl(var(--foreground))] sm:py-14 sm:text-6xl" data-testid="link-home-sponsors">Check out our sponsors</Link>
           </div>
         </section>
       </main>
