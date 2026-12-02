@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { createPortal } from 'react-dom';
 import arcLogo from '@/assets/programs/american-rocketry-challenge.png';
 import fllLogo from '@/assets/programs/first-lego-league-challenge.png';
 import moonLogo from '@/assets/programs/moon-base-challenge.png';
@@ -32,10 +31,29 @@ function sponsorTestId(name: string) {
   return `link-sponsor-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
 }
 
-function SponsorMark({ sponsor }: { sponsor: Sponsor }) {
+function BioennoField({ logo }: { logo: string }) {
+  return (
+    <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-transparent [container-type:size]" aria-hidden="true" data-testid="overlay-bioenno">
+      <style>{'@keyframes bioenno-fall{from{transform:translateY(-12rem)}to{transform:translateY(100cqh)}}'}</style>
+      {bioennoFall.map((piece) => (
+        <img
+          key={`${piece.left}-${piece.delay}`}
+          src={logo}
+          alt=""
+          className="absolute top-0 h-auto max-w-none"
+          style={{
+            left: piece.left,
+            width: piece.size,
+            animation: `bioenno-fall ${piece.duration} linear ${piece.delay} infinite`,
+          }}
+        />
+      ))}
+    </div>
+  );
+}
+
+function SponsorMark({ sponsor, onLogoEnter, onLogoLeave }: { sponsor: Sponsor; onLogoEnter?: () => void; onLogoLeave?: () => void }) {
   const dark = sponsor.surface === 'dark';
-  const isBioenno = sponsor.href === 'https://www.bioennopower.com';
-  const [showBrand, setShowBrand] = useState(false);
   return (
     <a
       href={sponsor.href}
@@ -48,29 +66,10 @@ function SponsorMark({ sponsor }: { sponsor: Sponsor }) {
         src={sponsor.logoSrc}
         alt={sponsor.alt}
         className="h-14 w-auto max-w-[220px] object-contain object-left"
-        onMouseEnter={() => { if (isBioenno) setShowBrand(true); }}
-        onMouseLeave={() => { if (isBioenno) setShowBrand(false); }}
+        onMouseEnter={onLogoEnter}
+        onMouseLeave={onLogoLeave}
       />
       <span className={`text-sm font-semibold ${dark ? 'text-[hsl(var(--card))]' : 'text-[hsl(var(--foreground))]'}`}>{sponsor.name}</span>
-      {showBrand ? createPortal(
-        <div className="pointer-events-none fixed inset-0 z-[60] overflow-hidden bg-transparent" aria-hidden="true" data-testid="overlay-bioenno">
-          <style>{'@keyframes bioenno-fall{from{transform:translateY(-12rem)}to{transform:translateY(calc(100vh + 12rem))}}'}</style>
-          {bioennoFall.map((piece) => (
-            <img
-              key={`${piece.left}-${piece.delay}`}
-              src={sponsor.logoSrc}
-              alt=""
-              className="absolute top-0 h-auto max-w-none"
-              style={{
-                left: piece.left,
-                width: piece.size,
-                animation: `bioenno-fall ${piece.duration} linear ${piece.delay} infinite`,
-              }}
-            />
-          ))}
-        </div>,
-        document.body,
-      ) : null}
     </a>
   );
 }
@@ -78,10 +77,13 @@ function SponsorMark({ sponsor }: { sponsor: Sponsor }) {
 export default function SponsorsPage() {
   useDocumentTitle('Sponsors · FutureMinds Robotics');
   const openContact = useContact();
+  const [showBrand, setShowBrand] = useState(false);
+  const bioenno = sponsors.find((sponsor) => sponsor.href === 'https://www.bioennopower.com');
   return (
     <SiteFrame>
-      <main>
-        <section className="noisy relative overflow-hidden bg-[hsl(var(--secondary))] pb-16 pt-32 sm:pb-20 sm:pt-40">
+      <main className="relative isolate">
+        {showBrand && bioenno ? <BioennoField logo={bioenno.logoSrc} /> : null}
+        <section className="noisy relative z-10 overflow-hidden bg-[hsl(var(--secondary))] pb-16 pt-32 sm:pb-20 sm:pt-40">
           <div className="pointer-events-none absolute -right-32 top-10 h-[420px] w-[420px] rounded-full border border-[hsl(var(--foreground)/.12)]" />
           <div className="section-wrap relative">
             <p className="font-mono-custom text-[10px] tracking-[.14em]">SPONSORS</p>
@@ -89,7 +91,7 @@ export default function SponsorsPage() {
             <p className="mt-6 max-w-xl text-lg leading-relaxed">Our sponsors support the teams.</p>
           </div>
         </section>
-        <section className="paper-grid py-16 sm:py-24" aria-labelledby="sponsors-by-competition">
+        <section className="paper-grid relative z-10 py-16 sm:py-24" aria-labelledby="sponsors-by-competition">
           <div className="section-wrap">
             <p id="sponsors-by-competition" className="eyebrow mb-8 text-[hsl(var(--primary))]">By competition</p>
             <div className="grid gap-8">
@@ -112,7 +114,7 @@ export default function SponsorsPage() {
                         <ul className="flex flex-wrap gap-4">
                           {listed.map((sponsor) => (
                             <li key={sponsor.href}>
-                              <SponsorMark sponsor={sponsor} />
+                              <SponsorMark sponsor={sponsor} onLogoEnter={sponsor.href === 'https://www.bioennopower.com' ? () => setShowBrand(true) : undefined} onLogoLeave={sponsor.href === 'https://www.bioennopower.com' ? () => setShowBrand(false) : undefined} />
                             </li>
                           ))}
                         </ul>
