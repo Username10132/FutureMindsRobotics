@@ -20,7 +20,7 @@ import { ChasingRobot } from '@/components/chasing-robot';
 import { SectionHeading } from '@/components/section-heading';
 import { SponsorshipDocument } from '@/components/help-sponsor';
 import { SiteFrame, useContact } from '@/components/site-frame';
-import { contactEmail, donateUrl } from '@/data/org';
+import { composeUrl, contactEmail, donateUrl } from '@/data/org';
 import { useDocumentTitle } from '@/hooks/use-document-title';
 import hassanPhoto from '/profile.jpg';
 import workshopImage from '../../attached_assets/robotics-workshop.jpg';
@@ -192,7 +192,7 @@ export default function FllPage() {
         <section className="bg-[hsl(var(--secondary))] py-20 sm:py-28">
           <div className="section-wrap text-center">
             <h2 className="font-display mx-auto max-w-4xl text-balance text-5xl font-bold leading-[.92] tracking-[-.07em] sm:text-7xl">Email the team.</h2>
-            <a href={`mailto:${contactEmail}?subject=${encodeURIComponent('FutureMinds Robotics')}`} className="mt-10 inline-flex items-center gap-2 rounded-full bg-[hsl(var(--foreground))] px-6 py-4 font-semibold text-[hsl(var(--card))] shadow-[5px_5px_0_hsl(var(--primary))] transition-transform hover:-translate-y-1" data-testid="button-closing-contact">Open a channel <Send size={17} /></a>
+            <a href={composeUrl('FutureMinds Robotics')} target="_blank" rel="noreferrer" className="mt-10 inline-flex items-center gap-2 rounded-full bg-[hsl(var(--foreground))] px-6 py-4 font-semibold text-[hsl(var(--card))] shadow-[5px_5px_0_hsl(var(--primary))] transition-transform hover:-translate-y-1" data-testid="button-closing-contact">Open a channel <Send size={17} /></a>
             <div className="mx-auto mt-8 max-w-xl"><SponsorshipDocument /></div>
           </div>
         </section>

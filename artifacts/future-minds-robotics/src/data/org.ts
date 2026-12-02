@@ -17,6 +17,12 @@ export const legalStatus =
 
 export const contactEmail = 'robotics.futureminds@gmail.com';
 
+export function composeUrl(subject: string, body = '') {
+  const params = new URLSearchParams({ view: 'cm', fs: '1', to: contactEmail, su: subject });
+  if (body) params.set('body', body);
+  return `https://mail.google.com/mail/?${params.toString()}`;
+}
+
 export type AdultOfficer = {
   name: string;
 };

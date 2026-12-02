@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, Send, X } from 'lucide-react';
-import { contactEmail } from '@/data/org';
+import { composeUrl, contactEmail } from '@/data/org';
 
 export type ModalKind = 'volunteer' | 'contact';
 
@@ -40,13 +40,13 @@ export function ContactModal({ kind, onClose }: { kind: ModalKind; onClose: () =
         <div className="mt-6 rounded-2xl border-2 border-[hsl(var(--border))] bg-[hsl(var(--muted)/.55)] p-4">
           <p className="font-mono-custom text-[10px] tracking-[.12em] text-[hsl(var(--primary))]">PUBLIC CONTACT</p>
           <p className="mt-2 text-sm">For sponsors, parents, and competition organizers.</p>
-          <a href={`mailto:${contactEmail}`} className="mt-2 inline-block font-semibold underline decoration-[hsl(var(--primary)/.45)] underline-offset-4 hover:text-[hsl(var(--primary))]" data-testid="text-contact-email">{contactEmail}</a>
+          <a href={composeUrl('FutureMinds Robotics')} target="_blank" rel="noreferrer" className="mt-2 inline-block font-semibold underline decoration-[hsl(var(--primary)/.45)] underline-offset-4 hover:text-[hsl(var(--primary))]" data-testid="text-contact-email">{contactEmail}</a>
         </div>
         <form onSubmit={(event) => {
           event.preventDefault();
           const subject = kind === 'volunteer' ? 'Volunteering with FutureMinds Robotics' : 'FutureMinds Robotics';
           const body = `${name}\n${email}\n\n${message}`;
-          window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+          window.open(composeUrl(subject, body), '_blank', 'noopener,noreferrer');
           setSent(true);
         }} className="mt-8 space-y-4">
           <label className="block text-sm font-semibold">Your name<input required value={name} onChange={(event) => setName(event.target.value)} className="mt-2 block w-full rounded-xl border-2 border-[hsl(var(--border))] bg-[hsl(var(--background))] px-4 py-3 outline-none transition-colors focus:border-[hsl(var(--primary))]" placeholder="What should we call you?" data-testid="input-contact-name" /></label>
