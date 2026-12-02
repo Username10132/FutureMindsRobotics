@@ -1,7 +1,7 @@
 kind = "web"
 previewPath = "/"
 title = "Future Minds Robotics"
-description = "A vibrant nonprofit website for Future Minds Robotics, a student-led organization teaching grades 4–8 coding and robotics through the FIRST LEGO League Challenge program as Team 62281."
+description = "A student-led STEM nonprofit website for Future Minds Robotics, with pages for its competition teams and sponsors."
 version = "1.0.0"
 id = "artifacts/future-minds-robotics"
 router = "path"
