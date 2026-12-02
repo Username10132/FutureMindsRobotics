@@ -15,18 +15,18 @@ const sectionMarks: Record<CompetitionId, { index: string; logo: string; alt: st
 };
 
 const bioennoFall = [
-  { left: '1%', size: '11rem', delay: '-0.4s', duration: '6.2s' },
-  { left: '14%', size: '8rem', delay: '-3.1s', duration: '7.4s' },
-  { left: '27%', size: '13rem', delay: '-1.6s', duration: '8.1s' },
-  { left: '40%', size: '7.5rem', delay: '-5.2s', duration: '6.8s' },
-  { left: '52%', size: '12rem', delay: '-2.4s', duration: '7.8s' },
-  { left: '64%', size: '8.5rem', delay: '-4.4s', duration: '6.4s' },
-  { left: '76%', size: '11.5rem', delay: '-0.9s', duration: '8.6s' },
-  { left: '88%', size: '7rem', delay: '-3.8s', duration: '7.1s' },
-  { left: '8%', size: '9rem', delay: '-6.1s', duration: '9s' },
-  { left: '33%', size: '6.5rem', delay: '-2.8s', duration: '5.8s' },
-  { left: '58%', size: '10rem', delay: '-5.6s', duration: '8.4s' },
-  { left: '82%', size: '9.5rem', delay: '-1.2s', duration: '6.6s' },
+  { left: '1%', size: '11rem', delay: '0s', duration: '6.2s' },
+  { left: '14%', size: '8rem', delay: '0.35s', duration: '7.4s' },
+  { left: '27%', size: '13rem', delay: '0.7s', duration: '8.1s' },
+  { left: '40%', size: '7.5rem', delay: '0.15s', duration: '6.8s' },
+  { left: '52%', size: '12rem', delay: '0.9s', duration: '7.8s' },
+  { left: '64%', size: '8.5rem', delay: '0.5s', duration: '6.4s' },
+  { left: '76%', size: '11.5rem', delay: '1.1s', duration: '8.6s' },
+  { left: '88%', size: '7rem', delay: '0.25s', duration: '7.1s' },
+  { left: '8%', size: '9rem', delay: '1.3s', duration: '9s' },
+  { left: '33%', size: '6.5rem', delay: '0.8s', duration: '5.8s' },
+  { left: '58%', size: '10rem', delay: '1.5s', duration: '8.4s' },
+  { left: '82%', size: '9.5rem', delay: '0.55s', duration: '6.6s' },
 ];
 
 function sponsorTestId(name: string) {
@@ -36,7 +36,7 @@ function sponsorTestId(name: string) {
 function BioennoField({ logo }: { logo: string }) {
   return createPortal(
     <div className="pointer-events-none fixed inset-0 z-[60] overflow-hidden bg-transparent" aria-hidden="true" data-testid="overlay-bioenno">
-      <style>{'@keyframes bioenno-fall{from{transform:translateY(-12rem)}to{transform:translateY(calc(100vh + 12rem))}}'}</style>
+      <style>{'@keyframes bioenno-fall{from{transform:translateY(-16rem)}to{transform:translateY(calc(100vh + 16rem))}}'}</style>
       {bioennoFall.map((piece) => (
         <img
           key={`${piece.left}-${piece.delay}`}
@@ -46,7 +46,7 @@ function BioennoField({ logo }: { logo: string }) {
           style={{
             left: piece.left,
             width: piece.size,
-            animation: `bioenno-fall ${piece.duration} linear ${piece.delay} infinite`,
+                animation: `bioenno-fall ${piece.duration} linear ${piece.delay} both infinite`,
           }}
         />
       ))}
