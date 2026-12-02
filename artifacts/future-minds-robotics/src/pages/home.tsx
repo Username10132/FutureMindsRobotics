@@ -10,9 +10,9 @@ import { adultOfficers, heroFiscalLine, placeLine, sponsorshipDocumentUrl } from
 import { useDocumentTitle } from '@/hooks/use-document-title';
 
 const programs = [
-  { href: '/first-lego-league', kicker: 'Team 62281 · since 2023', title: 'FIRST LEGO League', text: 'High school mentors and grades 4–8. A season of building, explaining, and trying the run again.', testId: 'fll', logo: fllLogo, alt: 'FIRST LEGO League Challenge logo', short: 'FLL' },
-  { href: '/moon-base', kicker: '2026–27 · High School', title: 'Moon Base', text: 'Power Generation and Storage, the first of the six NASA topics. The array follows the sun.', testId: 'moon', logo: moonLogo, alt: 'NASA Moon Base Challenge logo', short: 'Moon Base' },
-  { href: '/arc', kicker: '2027 · Monroe Township', title: 'American Rocketry Challenge', text: 'Five students from Monroe Township.', testId: 'arc', logo: arcLogo, alt: 'American Rocketry Challenge logo', short: 'ARC' },
+  { href: '/first-lego-league', competitionUrl: 'https://www.firstlegoleague.org/', kicker: 'Team 62281 · since 2023', title: 'FIRST LEGO League', text: 'High school mentors and grades 4–8. A season of building, explaining, and trying the run again.', testId: 'fll', logo: fllLogo, alt: 'FIRST LEGO League Challenge logo', short: 'FLL' },
+  { href: '/moon-base', competitionUrl: 'https://moonbasechallenge.org/', kicker: '2026–27 · High School', title: 'Moon Base', text: 'Power Generation and Storage, the first of the six NASA topics. The array follows the sun.', testId: 'moon', logo: moonLogo, alt: 'NASA Moon Base Challenge logo', short: 'Moon Base' },
+  { href: '/arc', competitionUrl: 'https://www.rocketcontest.org/', kicker: '2027 · Monroe Township', title: 'American Rocketry Challenge', text: 'Five students from Monroe Township.', testId: 'arc', logo: arcLogo, alt: 'American Rocketry Challenge logo', short: 'ARC' },
 ];
 
 export default function Home() {
@@ -80,15 +80,18 @@ export default function Home() {
             <h2 id="programs-title" className="font-display max-w-3xl text-balance text-4xl font-bold leading-[.98] tracking-[-.05em] sm:text-6xl">Three teams. <span className="text-[hsl(var(--secondary))]">One loud room.</span></h2>
             <div className="mt-12 grid items-stretch gap-4 lg:grid-cols-3">
               {programs.map((program) => (
-                <Link key={program.href} href={program.href} className="group flex h-full flex-col rounded-[1.7rem] border border-[hsl(var(--card)/.2)] bg-[hsl(var(--card)/.07)] p-7 transition-transform hover:-translate-y-2" data-testid={`link-home-${program.testId}`}>
+                <article key={program.href} className="flex h-full flex-col rounded-[1.7rem] border border-[hsl(var(--card)/.2)] bg-[hsl(var(--card)/.07)] p-7" data-testid={`card-home-${program.testId}`}>
                   <p className="font-mono-custom text-[10px] tracking-[.14em] text-[hsl(var(--secondary))]">{program.kicker}</p>
                   <span className="mt-8 inline-flex min-h-16 items-center gap-3">
                     <img src={program.logo} alt={program.alt} className="h-12 w-auto max-w-[120px] shrink-0 rounded-md bg-[hsl(var(--card))] object-contain p-1" />
                     <h3 className="font-display text-3xl font-bold tracking-[-.04em]">{program.title}</h3>
                   </span>
                   <p className="mt-3 max-w-md leading-relaxed text-[hsl(var(--card)/.7)]">{program.text}</p>
-                  <span className="mt-auto inline-flex items-center gap-2 pt-8 text-sm font-semibold text-[hsl(var(--secondary))]">See the team <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></span>
-                </Link>
+                  <div className="mt-auto flex flex-col items-start gap-3 pt-8 text-sm font-semibold">
+                    <Link href={program.href} className="inline-flex items-center gap-2 text-[hsl(var(--secondary))] underline-offset-4 hover:underline" data-testid={`link-home-${program.testId}`}>See the team <ArrowUpRight size={16} /></Link>
+                    <a href={program.competitionUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-[hsl(var(--secondary))] underline-offset-4 hover:underline" data-testid={`link-competition-${program.testId}`}>See the competition <ArrowUpRight size={16} /></a>
+                  </div>
+                </article>
               ))}
             </div>
           </div>
