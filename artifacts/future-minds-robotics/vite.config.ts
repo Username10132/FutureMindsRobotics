@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'path';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
@@ -21,10 +22,26 @@ if (Number.isNaN(port) || port <= 0) {
 
 const basePath = process.env.BASE_PATH || '/';
 
+function githubPagesSpaFallback() {
+  return {
+    name: 'github-pages-spa-fallback',
+    apply: 'build' as const,
+    closeBundle() {
+      const outDir = path.resolve(import.meta.dirname, 'dist/public');
+      const indexPath = path.join(outDir, 'index.html');
+      if (!fs.existsSync(indexPath)) return;
+      // GitHub Pages serves 404.html for unknown paths and keeps the URL,
+      // so a refresh on a client-side route still loads the app.
+      fs.copyFileSync(indexPath, path.join(outDir, '404.html'));
+    },
+  };
+}
+
 export default defineConfig({
   base: basePath,
   plugins: [
     react(),
+    githubPagesSpaFallback(),
     tailwindcss(),
     runtimeErrorOverlay(),
     ...(process.env.NODE_ENV !== 'production' &&

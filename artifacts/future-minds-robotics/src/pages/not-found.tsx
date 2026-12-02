@@ -1,23 +1,16 @@
-import { Card, CardContent } from '@/components/ui/card';
-import { AlertCircle } from 'lucide-react';
+import { Link } from 'wouter';
+import { SiteShell } from '@/components/site-shell';
+import { useDocumentTitle } from '@/hooks/use-document-title';
 
 export default function NotFound() {
+  useDocumentTitle('Page not found · FutureMinds Robotics');
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <Card className="w-full max-w-md mx-4">
-        <CardContent className="pt-6">
-          <div className="flex mb-4 gap-2">
-            <AlertCircle className="h-8 w-8 text-red-500" />
-            <h1 className="text-2xl font-bold text-gray-900">
-              404 Page Not Found
-            </h1>
-          </div>
-
-          <p className="mt-4 text-sm text-gray-600">
-            Did you forget to add the page to the router?
-          </p>
-        </CardContent>
-      </Card>
-    </div>
+    <SiteShell>
+      <section className="section-wrap py-16">
+        <h1 className="font-display text-5xl">That page isn’t here.</h1>
+        <p className="mt-4 max-w-xl text-lg">Try the program links or the about page.</p>
+        <Link href="/" className="letter-link mt-6 inline-block font-semibold underline" data-testid="link-not-found-home">Back to the home page</Link>
+      </section>
+    </SiteShell>
   );
 }
