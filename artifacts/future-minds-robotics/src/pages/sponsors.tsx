@@ -56,7 +56,7 @@ export default function SponsorsPage() {
                 return (
                   <article key={section.id} className={`relative min-h-[300px] overflow-hidden rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] p-8 shadow-[8px_8px_0_hsl(var(--foreground))] sm:min-h-[360px] sm:p-14 ${mark.tone}`} data-testid={`section-sponsors-${section.id}`}>
                     <p aria-hidden="true" className={`pointer-events-none absolute -right-2 -top-10 font-display text-[9rem] font-bold leading-none tracking-[-.08em] sm:text-[12rem] ${mark.wash}`}>{mark.index}</p>
-                    <div className="relative flex h-full min-h-[236px] flex-col justify-center gap-10 sm:min-h-[248px] lg:flex-row lg:items-center lg:justify-between">
+                    <div className="relative flex min-h-[236px] flex-col items-start gap-10 sm:min-h-[248px]">
                       <div>
                         <p className="font-mono-custom text-[10px] tracking-[.16em]">{mark.index}</p>
                         <div className="mt-6 flex items-center gap-5">
