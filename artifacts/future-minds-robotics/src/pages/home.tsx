@@ -6,9 +6,9 @@ import { adultOfficers, fiscalSponsorshipUrl, hcbOrgUrl, heroFiscalLine, legalSt
 import { useDocumentTitle } from '@/hooks/use-document-title';
 
 const programs = [
-  { href: '/first-lego-league', kicker: 'Team 62281', title: 'FIRST LEGO League', text: 'The original workshop page. Mentors, the robot, and three seasons of awards already on the books.', testId: 'fll' },
-  { href: '/moon-base', kicker: '2026–27 · High School', title: 'Moon Base', text: 'Power Generation and Storage, the first of the six topics. Move the sun on the page.', testId: 'moon' },
-  { href: '/arc', kicker: '2027 · Monroe Township', title: 'American Rocketry Challenge', text: 'Five students. A parent comes with the team, and a parent approves. The rocket follows your cursor.', testId: 'arc' },
+  { href: '/first-lego-league', kicker: 'Team 62281 · since 2023', title: 'FIRST LEGO League', text: 'High school mentors and grades 4–8. A season of building, explaining, and trying the run again.', testId: 'fll', shift: '' },
+  { href: '/moon-base', kicker: '2026–27 · High School', title: 'Moon Base', text: 'Power Generation and Storage, the first of the six NASA topics. The array follows the sun.', testId: 'moon', shift: 'lg:mt-10' },
+  { href: '/arc', kicker: '2027 · Monroe Township', title: 'American Rocketry Challenge', text: 'Five students. Somayah Elsamra comes with the team. Ahmed Zaanoun approves.', testId: 'arc', shift: 'lg:mt-20' },
 ];
 
 export default function Home() {
@@ -17,22 +17,38 @@ export default function Home() {
   return (
     <SiteFrame>
       <main>
-        <section className="noisy relative overflow-hidden bg-[hsl(var(--secondary))] pb-16 pt-32 sm:pb-24 sm:pt-40" aria-labelledby="hero-title">
+        <section className="noisy relative overflow-hidden bg-[hsl(var(--secondary))] pb-16 pt-32 sm:pb-20 sm:pt-40" aria-labelledby="hero-title">
           <div className="absolute -right-40 top-0 h-[600px] w-[600px] rounded-full border border-[hsl(var(--foreground)/.12)]" />
           <div className="absolute -right-20 top-20 h-[450px] w-[450px] rounded-full border border-[hsl(var(--foreground)/.12)]" />
-          <div className="section-wrap relative">
-            <p className="mb-6 font-mono-custom text-[10px] font-medium tracking-[.14em]">{placeLine.toUpperCase()} · STUDENT STEM NONPROFIT</p>
-            <h1 id="hero-title" className="font-display max-w-4xl text-balance text-[clamp(3.4rem,8vw,7rem)] font-bold leading-[.86] tracking-[-.07em]">FutureMinds<br />Robotics.</h1>
-            <p className="mt-8 max-w-xl text-xl leading-snug">A New Jersey nonprofit youth STEM program where students build, compete, and lead.</p>
-            <p className="mt-5 max-w-2xl text-base leading-relaxed" data-testid="text-fiscal-hero">{heroFiscalLine}</p>
-            <div className="mt-9 flex flex-wrap gap-4">
-              <a href="#sponsorship" className="group inline-flex items-center gap-3 rounded-full bg-[hsl(var(--foreground))] px-5 py-3.5 font-semibold text-[hsl(var(--card))] shadow-[4px_4px_0_hsl(var(--primary))] transition-transform hover:-translate-y-1">How the money works <MoveRight size={18} className="transition-transform group-hover:translate-x-1" /></a>
-              <button type="button" onClick={() => openContact('contact')} className="inline-flex items-center gap-2 rounded-full border-2 border-[hsl(var(--foreground))] px-5 py-3 font-semibold transition-colors hover:bg-[hsl(var(--foreground)/.08)]">Contact the team <ArrowUpRight size={17} /></button>
+          <div className="section-wrap relative grid items-center gap-12 lg:grid-cols-[1.05fr_.95fr] lg:gap-4">
+            <div className="max-w-2xl">
+              <p className="mb-7 font-mono-custom text-[10px] font-medium tracking-[.14em]">{placeLine.toUpperCase()} · STUDENT STEM NONPROFIT</p>
+              <h1 id="hero-title" className="font-display text-balance text-[clamp(3.7rem,8vw,7.2rem)] font-bold leading-[.86] tracking-[-.08em]">FutureMinds<br /><span className="text-[hsl(var(--primary))]">Robotics.</span></h1>
+              <p className="mt-8 max-w-lg text-lg leading-relaxed sm:text-xl">Students in {placeLine} build, compete, and lead. Three teams share one workshop.</p>
+              <p className="mt-5 max-w-xl text-base leading-relaxed" data-testid="text-fiscal-hero">{heroFiscalLine}</p>
+              <div className="mt-9 flex flex-wrap gap-4">
+                <a href="#programs" className="group inline-flex items-center gap-3 rounded-full bg-[hsl(var(--foreground))] px-5 py-3.5 font-semibold text-[hsl(var(--card))] shadow-[4px_4px_0_hsl(var(--primary))] transition-transform hover:-translate-y-1">See the teams <MoveRight size={18} className="transition-transform group-hover:translate-x-1" /></a>
+                <button type="button" onClick={() => openContact('contact')} className="inline-flex items-center gap-2 rounded-full border-2 border-[hsl(var(--foreground))] px-5 py-3 font-semibold transition-colors hover:bg-[hsl(var(--foreground)/.08)]">Contact the team <ArrowUpRight size={17} /></button>
+              </div>
+            </div>
+            <div className="relative mx-auto aspect-square w-full max-w-[520px]" aria-hidden="true">
+              <div className="hero-orbit absolute inset-[8%] rounded-full border border-dashed border-[hsl(var(--primary)/.4)]" />
+              <div className="hero-orbit absolute inset-[20%] rounded-full border border-[hsl(var(--foreground)/.18)]" style={{ animationDelay: '-6s' }} />
+              <div className="float-slow absolute left-[10%] top-[22%] flex h-28 w-28 items-center justify-center rounded-[1.4rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--accent))] shadow-[6px_6px_0_hsl(var(--foreground))]">
+                <span className="font-display text-2xl font-bold tracking-[-.05em]">FLL</span>
+              </div>
+              <div className="float-slower absolute right-[8%] top-[14%] flex h-32 w-32 items-center justify-center rounded-full border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--primary))] text-[hsl(var(--primary-foreground))] shadow-[6px_6px_0_hsl(var(--foreground))]">
+                <span className="font-display text-center text-xl font-bold leading-none tracking-[-.04em]">Moon<br />base</span>
+              </div>
+              <div className="float-slow absolute bottom-[16%] left-[28%] flex h-24 w-40 items-center justify-center rounded-[1.4rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--card))] shadow-[6px_6px_0_hsl(var(--foreground))]">
+                <span className="font-display text-2xl font-bold tracking-[-.05em]">ARC</span>
+              </div>
+              <p className="absolute bottom-[8%] right-[4%] font-mono-custom text-[10px] tracking-[.12em] text-[hsl(var(--foreground)/.58)]">THREE TEAMS / ONE WORKSHOP</p>
             </div>
           </div>
-          <div className="mt-14 overflow-hidden border-y-2 border-[hsl(var(--foreground)/.15)] py-4">
+          <div className="mt-10 overflow-hidden border-y-2 border-[hsl(var(--foreground)/.15)] py-4">
             <div className="flex w-max animate-[marquee_28s_linear_infinite] gap-10 font-mono-custom text-[10px] tracking-[.16em]">
-              <span>FLL · MOON BASE · ARC</span><span>✦</span><span>ONE ORGANIZATION, MORE THAN ONE TEAM</span><span>✦</span><span>FLL · MOON BASE · ARC</span><span>✦</span><span>ONE ORGANIZATION, MORE THAN ONE TEAM</span>
+              <span>LEGO LEAGUE</span><span>✦</span><span>MOON BASE</span><span>✦</span><span>ROCKETRY</span><span>✦</span><span>LEGO LEAGUE</span><span>✦</span><span>MOON BASE</span><span>✦</span><span>ROCKETRY</span><span>✦</span>
             </div>
           </div>
         </section>
@@ -40,21 +56,21 @@ export default function Home() {
         <section id="sponsorship" className="paper-grid py-24 sm:py-32" aria-labelledby="sponsor-title">
           <div className="section-wrap grid gap-12 lg:grid-cols-[.85fr_1.15fr]">
             <div>
-              <p className="eyebrow mb-5 text-[hsl(var(--primary))]">01 / Fiscal sponsorship</p>
-              <h2 id="sponsor-title" className="font-display text-balance text-4xl font-bold leading-[.98] tracking-[-.05em] sm:text-6xl">Hack Club holds the nonprofit. <span className="text-[hsl(var(--primary))]">We run the teams.</span></h2>
+              <p className="eyebrow mb-5 text-[hsl(var(--primary))]">01 / The money</p>
+              <h2 id="sponsor-title" className="font-display text-balance text-4xl font-bold leading-[.98] tracking-[-.05em] sm:text-6xl">Hack Club holds the books. <span className="text-[hsl(var(--primary))]">We hold the wrenches.</span></h2>
             </div>
             <div className="grid gap-4">
               <p className="rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--card))] p-6 text-lg leading-relaxed shadow-[6px_6px_0_hsl(var(--foreground))]" data-testid="text-legal-status">{legalStatus}</p>
               <div className="grid gap-4 sm:grid-cols-2">
                 <article className="rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--primary))] p-6 text-[hsl(var(--primary-foreground))] shadow-[6px_6px_0_hsl(var(--foreground))]">
-                  <p className="font-mono-custom text-[10px] tracking-[.14em]">WHAT THEY DO</p>
-                  <p className="mt-6 font-display text-2xl font-bold tracking-[-.04em]">The books, the receipts, the 501(c)(3).</p>
-                  <p className="mt-3 text-sm leading-relaxed opacity-80">Hack Club Bank keeps the money and the paperwork. Donations are made to The Hack Foundation for us.</p>
+                  <p className="font-mono-custom text-[10px] tracking-[.14em]">HACK CLUB BANK</p>
+                  <p className="mt-6 font-display text-2xl font-bold tracking-[-.04em]">Receipts, donations, the 501(c)(3).</p>
+                  <p className="mt-3 text-sm leading-relaxed opacity-80">Donations are made to The Hack Foundation for the benefit of FutureMinds Robotics.</p>
                 </article>
                 <article className="rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] bg-[hsl(var(--accent))] p-6 shadow-[6px_6px_0_hsl(var(--foreground))]">
-                  <p className="font-mono-custom text-[10px] tracking-[.14em]">WHAT THEY DON’T DO</p>
-                  <p className="mt-6 font-display text-2xl font-bold tracking-[-.04em]">They don’t run our season.</p>
-                  <p className="mt-3 text-sm leading-relaxed">This is fiscal sponsorship. It is not an endorsement of our teams, and we are not a Hack Club chapter.</p>
+                  <p className="font-mono-custom text-[10px] tracking-[.14em]">OUR SEASON</p>
+                  <p className="mt-6 font-display text-2xl font-bold tracking-[-.04em]">Students run the teams.</p>
+                  <p className="mt-3 text-sm leading-relaxed">Fiscal sponsorship is not an endorsement. We are not a Hack Club chapter.</p>
                 </article>
               </div>
               <p className="text-sm">
@@ -69,14 +85,14 @@ export default function Home() {
         <section id="programs" className="bg-[hsl(var(--foreground))] py-24 text-[hsl(var(--card))] sm:py-32" aria-labelledby="programs-title">
           <div className="section-wrap">
             <p className="eyebrow mb-5 text-[hsl(var(--secondary))]">02 / The teams</p>
-            <h2 id="programs-title" className="font-display max-w-3xl text-balance text-4xl font-bold leading-[.98] tracking-[-.05em] sm:text-6xl">The rocket team is one card. <span className="text-[hsl(var(--secondary))]">Not the whole org.</span></h2>
-            <div className="mt-12 grid gap-4 lg:grid-cols-3">
+            <h2 id="programs-title" className="font-display max-w-3xl text-balance text-4xl font-bold leading-[.98] tracking-[-.05em] sm:text-6xl">Three teams. <span className="text-[hsl(var(--secondary))]">One loud room.</span></h2>
+            <div className="mt-12 grid gap-4 lg:grid-cols-3 lg:items-start">
               {programs.map((program) => (
-                <Link key={program.href} href={program.href} className="group flex flex-col rounded-[1.7rem] border border-[hsl(var(--card)/.2)] bg-[hsl(var(--card)/.07)] p-7 transition-transform hover:-translate-y-1" data-testid={`link-home-${program.testId}`}>
+                <Link key={program.href} href={program.href} className={`group flex flex-col rounded-[1.7rem] border border-[hsl(var(--card)/.2)] bg-[hsl(var(--card)/.07)] p-7 transition-transform hover:-translate-y-2 ${program.shift}`} data-testid={`link-home-${program.testId}`}>
                   <p className="font-mono-custom text-[10px] tracking-[.14em] text-[hsl(var(--secondary))]">{program.kicker}</p>
-                  <h3 className="mt-8 font-display text-3xl font-bold tracking-[-.04em]">{program.title}</h3>
+                  <h3 className="mt-16 font-display text-3xl font-bold tracking-[-.04em]">{program.title}</h3>
                   <p className="mt-3 max-w-md leading-relaxed text-[hsl(var(--card)/.7)]">{program.text}</p>
-                  <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-[hsl(var(--secondary))]">Open the tab <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></span>
+                  <span className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[hsl(var(--secondary))]">See the team <ArrowUpRight size={16} className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" /></span>
                 </Link>
               ))}
             </div>
@@ -86,15 +102,15 @@ export default function Home() {
         <section className="paper-grid py-24 sm:py-32" aria-labelledby="officers-title">
           <div className="section-wrap grid gap-10 lg:grid-cols-[.8fr_1.2fr]">
             <div>
-              <p className="eyebrow mb-5 text-[hsl(var(--primary))]">03 / Adult officers</p>
-              <h2 id="officers-title" className="font-display text-4xl font-bold leading-[.98] tracking-[-.05em] sm:text-6xl">Two parents. <span className="text-[hsl(var(--primary))]">No photos.</span></h2>
+              <p className="eyebrow mb-5 text-[hsl(var(--primary))]">03 / Adults</p>
+              <h2 id="officers-title" className="font-display text-4xl font-bold leading-[.98] tracking-[-.05em] sm:text-6xl">The adults who <span className="text-[hsl(var(--primary))]">back the students.</span></h2>
               <p className="mt-6 max-w-md text-lg leading-relaxed text-[hsl(var(--muted-foreground))]">Open to students in grades 6–12. Participation is free or low-cost, funded by sponsors and donations.</p>
             </div>
             <ul className="grid gap-4 sm:grid-cols-2" data-testid="text-adult-officer">
               {adultOfficers.map((officer, index) => (
                 <li key={officer.name} className={`rounded-[1.7rem] border-2 border-[hsl(var(--foreground))] p-7 shadow-[6px_6px_0_hsl(var(--foreground))] ${index === 0 ? 'bg-[hsl(var(--secondary))]' : 'bg-[hsl(var(--card))]'}`}>
-                  <p className="font-mono-custom text-[10px] tracking-[.14em]">ADULT OFFICER / 0{index + 1}</p>
-                  <p className="mt-12 font-display text-3xl font-bold tracking-[-.05em]">{officer.name}</p>
+                  <p className="font-mono-custom text-[10px] tracking-[.14em]">ADULT OFFICER</p>
+                  <p className="mt-16 font-display text-3xl font-bold tracking-[-.05em]">{officer.name}</p>
                   <p className="mt-3 text-sm leading-relaxed">{officer.detail}</p>
                 </li>
               ))}
@@ -105,11 +121,11 @@ export default function Home() {
         <section id="sponsors" className="bg-[hsl(var(--accent))] py-20 sm:py-28">
           <div className="section-wrap">
             <p className="eyebrow mb-5">04 / Sponsors</p>
-            <h2 className="font-display text-4xl font-bold tracking-[-.05em] sm:text-6xl">Bioenno Power is first on the wall.</h2>
+            <h2 className="font-display text-4xl font-bold tracking-[-.05em] sm:text-6xl">Bioenno Power.</h2>
             <div className="mt-10">
               <SponsorList />
             </div>
-            <Link href="/sponsors" className="mt-8 inline-flex items-center gap-2 font-semibold" data-testid="link-home-sponsors">Sponsors page <ArrowUpRight size={16} /></Link>
+            <Link href="/sponsors" className="mt-8 inline-flex items-center gap-2 font-semibold" data-testid="link-home-sponsors">Sponsors <ArrowUpRight size={16} /></Link>
           </div>
         </section>
       </main>

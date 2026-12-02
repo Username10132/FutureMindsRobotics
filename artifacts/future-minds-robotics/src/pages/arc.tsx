@@ -12,10 +12,9 @@ export default function ArcPage() {
           <div className="section-wrap grid items-center gap-12 lg:grid-cols-[.9fr_1.1fr]">
             <div>
               <p className="font-mono-custom text-[10px] tracking-[.14em]">2027 · {placeLine.toUpperCase()}</p>
-              <h1 className="font-display mt-4 text-balance text-5xl font-bold leading-[.9] tracking-[-.06em] sm:text-7xl">Five students. One rocket. Point it.</h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed">We participate in the American Rocketry Challenge, also called TARC, for the 2027 season. The team is five students from {placeLine}, led by Hassan Zaanoun. {teamAdult.name} comes with the team. {approvingAdult.name} is the parent who approves.</p>
-              <p className="mt-4 text-sm">
-                We participate in this contest.{' '}
+              <h1 className="font-display mt-4 text-balance text-[clamp(3.2rem,7vw,5.6rem)] font-bold leading-[.9] tracking-[-.06em]">Five students.<br /><span className="text-[hsl(var(--primary))]">One rocket.</span></h1>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed">American Rocketry Challenge, also called TARC, 2027. Five students from {placeLine}, led by Hassan Zaanoun. {teamAdult.name} comes with the team. {approvingAdult.name} is the parent who approves. Move, and the rocket pitches after you.</p>
+              <p className="mt-5">
                 <a href="https://www.rocketrychallenge.org/" target="_blank" rel="noreferrer" className="font-semibold underline decoration-[hsl(var(--foreground))] underline-offset-4" data-testid="link-official-arc">American Rocketry Challenge site</a>
               </p>
             </div>
@@ -24,8 +23,8 @@ export default function ArcPage() {
         </section>
         <section className="paper-grid py-20 sm:py-28">
           <div className="section-wrap">
-            <p className="eyebrow mb-5 text-[hsl(var(--primary))]">Same colors. Different machine.</p>
-            <h2 className="font-display max-w-3xl text-4xl font-bold tracking-[-.05em] sm:text-6xl">The rocket chases your cursor the way the LEGO bot does.</h2>
+            <p className="eyebrow mb-5 text-[hsl(var(--primary))]">The crew</p>
+            <h2 className="font-display max-w-3xl text-4xl font-bold tracking-[-.05em] sm:text-6xl">A five-person team from <span className="text-[hsl(var(--primary))]">Monroe.</span></h2>
             <dl className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {[
                 ['Season', '2027'],
